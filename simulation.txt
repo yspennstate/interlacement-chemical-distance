@@ -1,0 +1,6 @@
+u = 0.6931471805599453 seed offset = 27665717
+initial distribution [(2, 7), (3, 10), (4, 16), (5, 8), (6, 9), (7, 46), (8, 14), (9, 74), (10, 8), (11, 64)]
+initial mean derivative 65/64
+generator variance 203359/4096
+initial variance 101655/16384
+first-order coupled variance constant 2893/128

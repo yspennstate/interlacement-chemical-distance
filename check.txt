@@ -1,0 +1,7 @@
+verified all coefficients, jump responses, 5 derivatives, 318573 carrier incidences and 9 joint thinning sums
+mean at half 1043/128 distance range 2 11
+distance coefficients 7 6 -7 0 1 -7 5 -6 6
+positive response coefficients 0 0 8 12 -26 64 -49 40 -37
+negative response coefficients 0 6 -6 12 -22 29 -19 -2 11
+rise masks 0 1 distance 5 8 endpoints [(3, 23), (0, 23)]
+drop masks 0 4 distance 5 2 endpoints [(3, 23), (4, 12)]

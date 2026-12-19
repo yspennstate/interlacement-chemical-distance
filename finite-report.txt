@@ -1,0 +1,5 @@
+middle-pair checks 70656
+assignments, carrier checks, maximum multiplicity 65536 318573 3
+joint thinning sums {'configurations': 65536, 'down': 57315, 'lost': 335296, 'middle_end': 3372, 'reserve_all': 744248, 'reserve_end_all': 5650, 'reserve_end_loss': 2825, 'reserve_loss': 241279, 'up': 51553}
+upward, downward, net 5963863/1720320 3980203/1720320 4723/4096
+empty, full, mean at half 5 7 1043/128

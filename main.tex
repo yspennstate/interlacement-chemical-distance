@@ -1,0 +1,2577 @@
+\documentclass[11pt]{article}
+\ifdefined\XeTeXversion
+\else
+ \usepackage[T1]{fontenc}
+ \usepackage[utf8]{inputenc}
+ \usepackage{lmodern}
+ \ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[margin=1in]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[section]{placeins}
+\tikzset{every picture/.style={font=\small,line cap=round,line join=round},
+ peg/.style={circle,fill=white,draw=black,inner sep=1.65pt},
+ fullnode/.style={circle,fill=black,draw=black,inner sep=1.95pt},
+ requestarr/.style={-{Stealth[length=2mm]},line width=.75pt,draw=black},
+ activepath/.style={draw=black,line width=1.35pt},
+ gridedge/.style={draw=black,line width=.5pt},
+ miss/.style={draw=black,densely dashed,line width=.8pt}}
+\usepackage[hidelinks,linktoc=page,pdftitle={Chemical distance under thinning of random interlacements},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\capacy}{\operatorname{cap}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathrm{d}}
+
+\newcommand{\pairvar}{\operatorname{Var}^{\pm}}
+\newcommand{\pos}{\operatorname{Var}^{+}}
+\newcommand{\negv}{\operatorname{Var}^{-}}
+\newcommand{\totv}{\operatorname{Var}^{\rm tot}}
+\newcommand{\Z}{\mathbb Z}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+
+
+\newcommand{\PP}{\mathbb P}
+\title{Chemical distance under thinning of random interlacements}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\DeclareMathSizes{10}{10}{8}{8}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Removing a small fraction of the trajectories of random interlacements
+can break a shortest path at many places. We prove that the chemical
+distance norm of the traversed graph on the integer lattice in dimensions
+at least five is locally Lipschitz in the intensity, uniformly in
+direction. This answers a question of Hern\'andez-Torres, Li, Procaccia
+and Shiraishi. We thin twice. The first thinning identifies the edges
+that need repair, and the second lets us estimate the cost of a repair
+without losing the small probability of needing it. Grouping edges
+carried by few trajectories gives a bound of order
+\(u^{-1-\varepsilon}\) on the absolute logarithmic derivative at small intensity
+\(u\), almost everywhere for each \(\varepsilon>0\). For projected distances at finite
+separation the expected upward variation stays bounded as the endpoints
+move apart. We also obtain smoothness of the mean distance and a
+simultaneous shape theorem for all pairs in a growing box and all
+intensities in a compact positive interval.
+\end{abstract}
+
+\noindent\emph{Keywords.} Random interlacements, chemical distance,
+Poisson thinning, greedy lattice animals, shape theorem.
+
+\section{A path after thinning}\label{sec:main}
+
+Deleting edges can make a route longer. In the interlacement graph
+one must also move its endpoints. A site that was the closest occupied
+vertex to the origin can disappear, and its replacement may already be
+closer to the destination. Thus even the sign of the change in a
+finite distance needs some care.
+
+\leavevmode\phantomsection\label{n:model}%
+Let \(d\ge5\). At intensity \(s>0\) take the simple random walk
+interlacements on the integer lattice \(\Z^d\). The graph \(G_s\)
+has the visited sites as vertices. An unoriented nearest-neighbor edge
+belongs to \(G_s\) precisely when some trajectory has used it.
+Two visited neighbors may therefore be missing the edge between them.
+In the usual coupling one keeps all trajectories with labels at most
+\(s\). The graphs grow with \(s\).
+
+\leavevmode\phantomsection\label{n:metric}%
+Project a lattice site \(x\) to its Euclidean nearest vertex \(P_s x\)
+of \(G_s\), with lexicographic tie breaking. Throughout, \(|\cdot|\)
+denotes the Euclidean norm, and \(|\cdot|_1,|\cdot|_\infty\) the sum
+and maximum of the absolute coordinates. Write
+\begin{equation}\label{eq:dist}
+ X_s(x,y)=\dist_{G_s}(P_s x,P_s y),\qquad X_s=X_s(0,z)
+\end{equation}
+for the number of edges in a shortest path, using the second convention
+when the displacement \(z\in\Z^d\) is fixed. The projected distances
+satisfy the triangle inequality even when distinct sites have the same
+projection.
+
+\leavevmode\phantomsection\label{n:norm}%
+The limiting norm \(\rho_s\) on \(\R^d\) is characterized by
+\begin{equation}\label{eq:shape}
+ \frac{X_s(0,ny)}{n}\to\rho_s(y),
+ \qquad y\in\Z^d,
+\end{equation}
+almost surely and in mean as the positive integer \(n\) tends to
+infinity. We use the traversed-edge version of the shape theorem,
+as stated in~\cite[(1)]{HLPS}. The distinction between this graph and
+the graph induced by the occupied sites is discussed in~\cite{CP,HTPR}.
+
+Hern\'andez-Torres, Procaccia and Rosenthal~\cite{HTPR} proved
+bounds on the growth of the limiting norm as the intensity tends to
+zero. These bounds do not control the difference between the norms
+at two nearby positive intensities.
+Hern\'andez-Torres, Li, Procaccia and Shiraishi~\cite{HLPS} proved
+a weighted bound on projected distances at low intensity.
+In their Open Problem~2 they ask whether the norm is
+right-continuous in the intensity. We prove that it is locally
+Lipschitz. The key step is to thin the trajectories twice, so that
+we can estimate the probability of losing an edge after observing
+a graph in which to repair it.
+
+\leavevmode\phantomsection\label{n:levels}%
+Fix a closed interval \(I=[a,b]\) with \(0<a<b<\infty\).
+For two levels \(a\le u<v\le b\) put \(h=v-u\).
+We use \(\PP\) and \(\EE\) for probability and expectation under
+the common coupling. A positive constant \(C\) may change between
+appearances. Unless a dependence is displayed or specified, it depends
+only on the dimension and \(I\).
+
+\begin{theorem}[Intensity comparison]\label{th:lip}
+For \(a\le u<v\le b\) and \(x\in\R^d\),
+\begin{equation}\label{eq:lip}
+ 0\le\rho_u(x)-\rho_v(x)\le C h\,\rho_v(x).
+\end{equation}
+\leavevmode\phantomsection\label{n:dilute}For every \(\varepsilon>0\) there are constants
+\(C_\varepsilon,v_0>0\) depending only on \(d,\varepsilon\) such that,
+whenever \(0<v\le v_0\) and \(v/2\le u<v\),
+\begin{equation}\label{eq:dilute}
+ 0\le\rho_u(x)-\rho_v(x)
+ \le C_\varepsilon h v^{-1-\varepsilon}\rho_v(x).
+\end{equation}
+\end{theorem}
+
+\leavevmode\phantomsection\label{n:natural}%
+The first estimate is relative. For example,
+\(0\le\log\rho_u(x)-\log\rho_v(x)\le Ch\) for every \(x\ne0\),
+with the same constant on the whole unit sphere. Here and below
+logarithms are natural. The second estimate describes the cost of
+letting the intensity approach zero. Section~\ref{sec:small} proves
+that no power smaller than one would suffice even along one direction.
+
+\leavevmode\phantomsection\label{n:variation}%
+For a real function \(f\) on \([u,v]\) set
+\[
+ \pairvar_{[u,v]} f =
+ \sup_{u=s_0<\cdots<s_\ell=v}
+ \sum_{i=1}^{\ell}\bigl(\pm(f(s_i)-f(s_{i-1}))\bigr)_+ ,
+ \qquad r_+=\max(r,0).
+\]
+The supremum runs over all finite partitions, with \(\ell\) intervals.
+We write \(\pos\) for upward and \(\negv\) for downward variation.
+The total variation
+\(\totv\) is the sum of these two variations. A dot in place of an
+intensity denotes a function of the level, for example \(X_\bullet\).
+
+\begin{theorem}[Endpoint variation]\label{th:var}
+Uniformly over \(z\in\Z^d\) and \(u<v\) in \(I\),
+\begin{equation}\label{eq:variation}
+ \EE\pos_{[u,v]} X_\bullet \le Ch,\qquad
+ \EE\negv_{[u,v]} X_\bullet\le Ch\,\EE X_v.
+\end{equation}
+In particular \(\EE|X_u-X_v|\le Ch\,\EE X_v\).
+\end{theorem}
+
+Only the downward variation can grow proportionally to the
+separation. Section~\ref{sec:response} expresses the two mean
+variations by adding one trajectory at a time. It also shows that
+\(\EE X_s\) is smooth at every positive level for each fixed \(z\).
+For the norm the resulting derivative formula has a weak limit
+in the intensity variable. Section~\ref{sec:uniform} turns the
+endpoint bound into a uniform statement for moving origins.
+
+Figure~\ref{fig:loss} shows how the two signs of variation can cancel completely.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.75cm,y=0.75cm]
+\foreach \x/\titletext in {0/{level \(u\)},6.6/{first arrival},13.2/{second arrival}}{
+ \begin{scope}[shift={(\x,0)}]
+ \node at (2,3) {\titletext};
+ \draw[activepath] (0,2)--(4,2);
+ \foreach \a in {0,...,4} \node[fullnode] at (\a,2) {};
+ \node[below=4pt] at (0,0) {\(x\)};
+ \node[below=4pt] at (4,0) {\(y\)};
+ \end{scope}}
+\foreach \a in {0,4}{
+ \draw[miss,requestarr] (\a,0.21)--(\a,1.79);
+ \node[peg] at (\a,0) {};
+ \foreach \x in {6.6,13.2}{
+  \draw[activepath] (\x+\a,2)--(\x+\a,0);
+  \foreach \b in {0,1} \node[fullnode] at (\x+\a,\b) {};
+ }}
+\draw[activepath] (13.2,0)--(17.2,0);
+\foreach \a in {1,2,3} \node[fullnode] at (13.2+\a,0) {};
+\node at (2,0.95) {\(4\) edges};
+\node at (8.6,0.95) {\(8\) edges};
+\node at (15.2,0.95) {\(4\) edges};
+\end{tikzpicture}
+\caption{Two changes of opposite signs. In these finite graphs the first addition joins the two lower sites by way of the top row. Their projections move down, increasing the distance. The next addition shortens it with both projections fixed. The net change is zero and the total variation is eight.}\label{fig:loss}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:outline}%
+Choose an auxiliary intensity \(0<t<u\). Select the path
+at level \(v\), then thin to \(u\). An edge is lost with probability
+at most \(h/v\), but the loss and its repair cost may be dependent.
+Thin again to \(t\). If a trajectory through each of the two projected
+endpoints survives, the projections stay fixed. The repair at \(t\)
+then bounds the repair at \(u\). Once the upper and lower graphs and their
+trajectory memberships are known, the intermediate loss probability
+is still at most \(h/(v-t)\). This permits the use of the pathwise
+repair bounds of~\cite{HLPS}. The order of the two conditionings is
+the point of the argument.
+
+Sections~\ref{sec:reserve} and~\ref{sec:two} give the repair estimate
+and the two conditioning arguments. For small intensities a repair
+at every missing edge would cost too much. In Section~\ref{sec:small}
+we instead charge one repair to a whole stretch of the path.
+Corollary~\ref{co:log} gives the resulting exponent for the logarithmic
+derivative. Section~\ref{sec:response} passes from finite distances to
+the derivative of the norm in Corollary~\ref{co:weak}.
+Section~\ref{sec:uniform} proves Theorem~\ref{th:box} for moving
+endpoints. Section~\ref{sec:sensitivity} compares three estimators
+of the same change in the mean. Proposition~\ref{pr:variance}
+explains why their variances behave differently.
+
+The \hyperref[notation]{table of notation} at the end gives the
+section and the defining passage for each symbol.
+
+\section{Repairs along a selected path}\label{sec:reserve}
+
+\subsection{Trajectories and projections}
+
+\leavevmode\phantomsection\label{n:soup}%
+Write \(\nu\) for the usual interlacement intensity measure on
+doubly infinite transient nearest-neighbor trajectories modulo
+time shift. Use a Poisson process of pairs \((w,r)\) with intensity
+\(\nu(\dd w)\,\dd r\), where \(w\) is a trajectory and \(r>0\)
+is its label. We refer to the collection of trajectories of label
+at most \(s\), without their labels, as the soup \(\eta_s\).
+We distinguish atoms even if their traces agree. For each finite
+set \(K\) the mass of trajectories meeting \(K\) is its simple
+random walk capacity \(\capacy(K)\), in the normalization
+of~\cite{Szn}. The balls \(B(x,r)\) below consist of the lattice
+points at Euclidean distance at most \(r\) from \(x\).
+
+\leavevmode\phantomsection\label{n:vacant}%
+Write \(R_s(x)=|P_s x-x|\). The vacancy formula and the capacity
+bound for balls, in the form of~\cite[(97)]{HLPS}, give
+\begin{equation}\label{eq:vacancy}
+ \PP(R_s(x)>r)=\exp\{-s\capacy(B(x,r))\}
+       \le \exp\{-c s r^{d-2}\}
+       \qquad(r\ge 2\sqrt d),
+\end{equation}
+with \(c>0\) depending only on \(d\).
+In particular \(R_s(x)\) has moments of every order, bounded
+independently of \(x\) and \(s\ge a\).
+
+The connectedness of \(G_a\) holds almost surely~\cite{CP}.
+We spell out why one can work with connected graphs at all
+levels in \(I\) on the same event of probability one. An
+unbounded subset of the lattice contains, for each positive
+integer \(m\), a set of \(m\) points so far apart that the Green
+function between any two different ones is at most \(1/m\).
+\leavevmode\phantomsection\label{n:green}%
+Here \(g(x,y)\) is the expected number of visits to \(y\) by
+simple random walk started at \(x\), including time zero.
+For the resulting set \(K_m\), the last-exit identity gives
+\[
+ 1=\sum_{y\in K_m}g(x,y)e_{K_m}(y),\qquad x\in K_m,
+\]
+where \(e_{K_m}(y)\) is the probability, starting at \(y\), of
+never visiting \(K_m\) after time zero. Summing over \(x\)
+gives \(m\le(g(0,0)+1)\capacy(K_m)\), since capacity is the
+sum of these escape probabilities. By vacancy, the level-\(a\)
+graph almost surely meets any fixed unbounded set. Condition on
+the trajectories added in \((a,b]\), a countable family independent
+of \(\eta_a\). Almost surely each meets \(G_a\). This also gives
+connectedness after adding any subfamily of them.
+
+The open ball in Figure~\ref{fig:projection} explains the role of ties in specifying a projection.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.88cm,y=0.88cm]
+\begin{scope}[shift={(2.7,0)}]
+ \draw[miss] (0,0) circle (2);
+ \foreach \a in {-2,...,2} \foreach \b in {-2,...,2}
+   \fill (\a,\b) circle (.45pt);
+ \draw[activepath] (-2.8,1)--(-2,1)--(-2,0)--(-3,0);
+ \draw[activepath] (0,3)--(0,2)--(1,2)--(1,3);
+ \foreach \a/\b in {-2/1,-2/0,0/2,1/2} \node[fullnode] at (\a,\b) {};
+ \node[peg] at (0,0) {};
+ \node[below right] at (0,0) {\(x\)};
+ \draw[requestarr] (-.16,0)--(-1.83,0);
+ \node[below left=2pt] at (-2,0) {\(P_sx\)};
+ \node[above right] at (1.72,1) {\(R_s(x)=2\)};
+\end{scope}
+\begin{scope}[shift={(11,0)}]
+ \foreach \a in {-2,...,2} \foreach \b in {-2,...,2}
+   \fill (\a,\b) circle (.45pt);
+ \draw[miss] (0,0) circle (2);
+ \draw[activepath] (-3,0)--(-3,1)--(-2,1)--(-2,2)--(0,2)--(0,3);
+ \foreach \a/\b in {-3/0,-3/1,-2/1,-2/2,-1/2,0/2,0/3}
+    \node[fullnode] at (\a,\b) {};
+ \node[peg] at (0,0) {};
+ \node[below right] at (0,0) {\(x\)};
+ \draw[requestarr] (0,.16)--(0,1.83);
+ \node[above right=3pt] at (0,2) {\(P_s x\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Tie breaking in a two-dimensional slice. On the left, two occupied sites lie on the nearest circle and the lexicographic rule picks the one to the left. On the right only the upper site attains the minimum. An empty open ball does not rule out a projection on its boundary.}\label{fig:projection}
+\end{figure}
+
+\subsection{The estimate used at the lower level}
+
+\leavevmode\phantomsection\label{n:reserve}%
+We record the precise input on the lower graph. The positive level
+\(t\) will be chosen small. Fix an admissible small \(\zeta>0\) as
+in~\cite[Section 7]{HLPS}, and set
+\[
+ R=\lceil t^{-1/2-\zeta}\rceil,\qquad
+ m_R=\max\{1,\lfloor R/(32\sqrt d)\rfloor\}.
+\]
+The cells \(Q_i\), indexed by \(i\in\Z^d\), are the lattice parts
+of \(m_R i+[-m_R/2,m_R/2)^d\). A rooted animal \(A\) is a finite
+nearest-neighbor connected set of indices containing zero.
+A change of one lattice step changes the cell index by at most
+one nearest-neighbor step.
+
+\leavevmode\phantomsection\label{n:repair}%
+For each cell take the cost
+\[
+ W_i=\max_{x,y\in B(m_R i,R)} X_t(x,y).
+\]
+For any fixed \(\beta>0\) and \(q\ge0\), all sufficiently small
+\(t\) admit an integrable random variable \(Z\ge0\) such that
+simultaneously for every rooted animal and all real weights
+\(0\le w_i\le t^{-q}\),
+\begin{equation}\label{eq:animal}
+ \sum_{i\in A} w_i W_i
+ \le C R^2\sum_{i\in A} w_i+t^\beta |A|+Z,\qquad
+ \EE Z\le t^\beta.
+\end{equation}
+Here \(|A|\) is cardinality and \(C\) may depend on
+\(d,\beta,q,\zeta\). This is Corollary 7.12 and Lemma 7.13
+of~\cite{HLPS}, on the unrotated target lattice. Their projected
+bound also permits arbitrary choices among nearest vertices. Their
+auxiliary randomness causes no measurability problem. Take for
+\(Z\) the supremum of the positive excess on the left over the
+first two terms on the right. Rational weights in the allowed
+interval give the same supremum by continuity. Thus \(Z\)
+can be taken measurable in \(G_t\), and is bounded by their
+remainder.
+
+Figure~\ref{fig:cells} illustrates why a step can be charged at the cell of departure.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.79cm,y=0.79cm]
+\foreach \a in {0,...,6} \draw[gridedge] (\a,0)--(\a,4);
+\foreach \b in {0,...,4} \draw[gridedge] (0,\b)--(6,\b);
+\draw[activepath] (1,1)--(1,3)--(4,3)--(4,4)--(5,4)--(5,2)--(3,2)--(3,1)--cycle;
+\foreach \a/\b in {1/1,1/2,2/1,2/2,3/2,4/2,4/3}
+  \node[peg] at (\a+.5,\b+.5) {};
+\node[fullnode] at (1.5,1.5) {};
+\node[below] at (3,-.18) {indices in \(A\)};
+\draw[requestarr] (6.37,2)--(8.39,2);
+\begin{scope}[shift={(12,2)}]
+ \draw[miss] (0,0) circle (2.34);
+ \draw[gridedge] (-.7,-.7) rectangle (.7,.7);
+ \draw[requestarr] (0,0)--(-1.65,1.65) node[midway,above right]{\(R\)};
+ \node[peg] at (0,0) {};
+ \node[below=1pt] at (0,-.7) {\(Q_i\)};
+ \draw[activepath] (.42,.32)--(1.07,.32);
+ \node[fullnode] at (.42,.32) {};
+ \node[fullnode] at (1.07,.32) {};
+ \node[right] at (1.17,.32) {step};
+\end{scope}
+\end{tikzpicture}
+\caption{On the left, seven indices form an animal rooted at the black dot. On the right, a step leaves one cell but both endpoints stay in the ball used to define \(W_i\). The cell is enlarged for visibility.}\label{fig:cells}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:walk}%
+For a lattice walk \(\pi=(x_0,\ldots,x_j)\), put
+\(|\pi|=j\) and
+\[
+ S_t(\pi)=\sum_{i=1}^j X_t(x_{i-1},x_i).
+\]
+Each summand is the cost between projections, even if neither
+of its arguments is occupied.
+
+\begin{lemma}[Rooted walk estimate]\label{le:walk}
+\leavevmode\phantomsection\label{n:walkbound}Fix a positive integer \(k\) and \(q>d(1/2+\zeta)\).
+For \(t\) sufficiently small in terms of \(d,k,q,\zeta,\beta\) there are nonnegative
+\(G_t\)-measurable variables \(Z_x\), \(x\in\Z^d\), with
+\(\EE Z_x\le t^\beta\). Almost surely, for every walk starting at
+\(x\) that leaves each vertex at most \(k\) times,
+\begin{equation}\label{eq:walk}
+ S_t(\pi)\le C R^2|\pi|+Z_x .
+\end{equation}
+The coefficient \(C\) is bounded as \(t\) decreases with the
+parameters fixed.
+\end{lemma}
+
+\begin{proof}
+Translate the grid to have its central cell centered at \(x\)
+and use stationarity. In a nonempty walk the cells containing
+the tails of steps form a rooted animal with at most \(|\pi|\)
+indices. Give each cell weight equal to the number of departures
+from it. This is at most \(k m_R^d\le t^{-q}\) for small \(t\).
+The tail of each step is within \(R/64\) of its cell center and
+the head within \(R/64+1\le R\). Thus~\eqref{eq:animal} applies.
+Absorb \(t^\beta|\pi|\) in the first term. An empty walk costs
+zero. The exceptional null sets for the translated grids form
+a countable union.
+\end{proof}
+
+A consequence used repeatedly is
+\begin{equation}\label{eq:coordinate}
+ X_t(x,y)\le C R^2|y-x|_1+Z_x
+\end{equation}
+for every pair of lattice points, by a shortest coordinate walk.
+The simultaneous assertion in Lemma~\ref{le:walk} permits paths
+chosen after any of the graphs have been seen.
+
+This counting convention is shown in Figure~\ref{fig:weights}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=0.78cm]
+\begin{scope}
+ \draw[miss] (-.6,-.75) rectangle (2.5,2.75);
+ \draw[miss] (2.5,-.75) rectangle (5.5,2.75);
+ \draw[miss] (5.5,-.75) rectangle (8.5,2.75);
+ \foreach \a in {0,...,8} \foreach \b in {0,1,2}
+  \fill (\a,\b) circle (.58pt);
+ \foreach \a/\b/\c/\d in {0/0/1/0,1/0/2/0,2/0/3/0,3/0/4/0,4/0/4/1,4/1/3/1,3/1/2/1,2/1/2/2,2/2/3/2,3/2/4/2,4/2/5/2,5/2/6/2,6/2/7/2,7/2/7/1,7/1/7/0,7/0/8/0}
+  \draw[requestarr,shorten <=1.3pt,shorten >=1.3pt] (\a,\b)--(\c,\d);
+ \node[fullnode] at (0,0) {};
+ \node[peg] at (8,0) {};
+ \foreach \a/\b in {1/5,4/7,7/4}
+  \node[below] at (\a,-.85) {\(\b\) tails};
+\end{scope}
+\begin{scope}[shift={(11,-.6)}]
+ \draw (0,0)--(4.4,0);
+ \foreach \a/\b in {1/5,2.2/7,3.4/4}{
+  \draw[gridedge] (\a-.38,0) rectangle (\a+.38,.4*\b);
+  \foreach \k in {1,...,\b} \draw (\a-.38,.4*\k)--(\a+.38,.4*\k);
+  \node[above] at (\a,.4*\b) {\(\b\)};
+ }
+ \node at (2.2,-.7) {sum \(=16\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Weights along a walk. Charge each directed step to its starting cell, including steps crossing a dashed boundary. The terminal vertex at the far right carries no charge. Returning to a cell increases its weight but adds no new cell to the animal.}\label{fig:weights}
+\end{figure}
+
+\section{Two conditionings}\label{sec:two}
+
+\leavevmode\phantomsection\label{n:condition}%
+Fix \(t\in(0,a/2)\) to which Lemma~\ref{le:walk} applies
+with \(k=2\) and \(\beta=1\). Throughout this section its
+scale \(R\) is fixed. Write \(\mathcal F_s\) for the information
+in \(\eta_s\), and \(\mathcal F_{r,s}\), \(r<s\), for the two
+soups with their atom memberships. Knowing membership at two
+levels does not reveal individual labels. In particular the
+collections \(\mathcal F_s\) need not be increasing in \(s\).
+We write \(\EE[\,\cdot\mid\mathcal F]\) and
+\(\PP(\,\cdot\mid\mathcal F)\) for expectation and probability
+given information \(\mathcal F\), and \(\one_E\) for the indicator
+of an event \(E\).
+
+\begin{lemma}[Witnesses and losses]\label{le:witness}
+Let \(t<u<v\), and let \(x,y\) be lattice points chosen using
+\(\mathcal F_{u,v}\). Then
+\begin{equation}\label{eq:witness}
+ X_u(x,y)\le (u/t)^2
+       \EE[X_t(x,y)\mid\mathcal F_{u,v}].
+\end{equation}
+The same assertion holds at any single level \(s>t\) with
+\(\mathcal F_s\) in place of \(\mathcal F_{u,v}\) and \(s\)
+in place of \(u\), for choices made using \(\mathcal F_s\).
+
+\leavevmode\phantomsection\label{n:carrier}%
+For an occupied site or traversed edge \(e\) selected using
+\(\mathcal F_v\), let \(N_v(e)\) count its carriers, the
+trajectories of \(\eta_v\) that visit the site or traverse
+the edge. Let \(F_e\) be its absence from \(G_u\). Then
+\begin{equation}\label{eq:loss}
+ \PP(F_e\mid\mathcal F_{t,v})
+ =\one_{\{e\text{ absent from }G_t\}}
+       \left(\frac{h}{v-t}\right)^{N_v(e)}
+ \le \frac{h}{v-t}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Condition on \(\mathcal F_{u,v}\). The trajectories of \(\eta_u\)
+are retained at level \(t\) independently with probability \(t/u\)
+by the marking theorem~\cite[Theorem 5.6]{LP}. \phantomsection\label{n:witnesschoice}Select one witness
+trajectory through each of \(P_u x,P_u y\) before retention.
+The choices can be made measurably by a fixed ordering of the finite
+set of carriers at each site. If the same trajectory suffices for
+both, only one retention is necessary. In all cases both witnesses
+survive with probability at least \((t/u)^2\).
+On that event the projections remain fixed by the tie rule.
+The smaller graph cannot shorten their distance.
+Taking the conditional expectation gives~\eqref{eq:witness}.
+The same reasoning uses just the soup at \(s\) in the single-level
+case.
+
+Now condition on \(\mathcal F_{t,v}\). A carrier already in
+\(\eta_t\) guarantees presence in \(G_u\). Otherwise the
+\(N_v(e)\) carriers have independent labels uniform on \((t,v]\).
+There are finitely many and at least one. Absence requires every
+one of their labels to exceed \(u\), proving~\eqref{eq:loss}.
+\end{proof}
+
+The two possible witness counts in the proof are shown in Figure~\ref{fig:witnesses}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.83cm,y=0.83cm]
+\foreach \a/\heading in {0/{same witness},8.7/{two witnesses}}{
+ \begin{scope}[shift={(\a,0)}]
+ \foreach \b in {0,5}{
+  \node[peg] at (\b,0) {};
+  \draw[miss,requestarr] (\b,.18)--(\b,.84);
+  \node[fullnode] at (\b,1) {};
+ }
+ \node[below] at (0,-.12) {\(x\)};
+ \node[below] at (5,-.12) {\(y\)};
+ \node at (2.5,3.1) {\heading};
+ \end{scope}}
+\draw[activepath] (-.7,1)--(1,1)--(1,2)--(4,2)--(4,1)--(5.7,1);
+\draw[activepath] (8,1)--(9.7,1)--(9.7,2)--(11.7,2);
+\draw[miss,line width=1.45pt] (11.7,2)--(12.7,2)--(12.7,1)--(14.4,1);
+\node at (2.5,.25) {\(t/u\)};
+\node at (11.2,.25) {\((t/u)^2\)};
+\end{tikzpicture}
+\caption{Retaining one selected trajectory at each projection suffices to keep the projected pair unchanged. A shared trajectory requires just one successful retention. With two distinct trajectories, drawn solid and dashed on the right, both marks must survive.}\label{fig:witnesses}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:kernel}%
+Here is a useful form of the two steps together. Let \(E\) be
+any event determined by \(\mathcal F_{u,v}\). For \(x,y\)
+chosen using only \(\mathcal F_v\),
+\begin{equation}\label{eq:transfer}
+ \EE[\one_E X_u(x,y)]
+ \le (u/t)^2\EE\!\left[
+     X_t(x,y)\,\PP(E\mid\mathcal F_{t,v})\right].
+\end{equation}
+Indeed multiply~\eqref{eq:witness} by \(\one_E\), take expectations,
+and condition the resulting product on \(\mathcal F_{t,v}\).
+The choices of \(x,y\) are known for both conditionings.
+Formula~\eqref{eq:transfer} also holds term by term for a random
+finite sum selected using the upper soup. Extend by zeros and
+use nonnegativity.
+
+Figure~\ref{fig:conditioning} records which labels remain unknown in each application.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.88cm,y=0.88cm]
+\begin{scope}[shift={(0,3)}]
+ \node[anchor=east] at (2.5,0) {\(\mathcal F_{u,v}\)};
+ \draw[activepath] (3,0)--(10,0);
+ \draw (10,0)--(13.3,0);
+ \draw[miss] (6,-.4)--(6,.4);
+ \foreach \a/\b in {3/0,6/t,10/u,13.3/v} \node[below] at (\a,-.38) {\(\b\)};
+ \foreach \a in {3,10,13.3} \draw (\a,-.22)--(\a,.22);
+ \node at (6.5,.63) {thin to the reserve};
+ \node[right] at (13.62,0) {\((t/u)^2\)};
+\end{scope}
+\begin{scope}
+ \node[anchor=east] at (2.5,0) {\(\mathcal F_{t,v}\)};
+ \draw (3,0)--(6,0);
+ \draw[activepath] (6,0)--(13.3,0);
+ \draw[miss] (10,-.4)--(10,.4);
+ \foreach \a/\b in {3/0,6/t,10/u,13.3/v} \node[below] at (\a,-.38) {\(\b\)};
+ \foreach \a in {3,6,13.3} \draw (\a,-.22)--(\a,.22);
+ \node at (9.65,.63) {locate lost carriers};
+ \node[right] at (13.55,0) {\(\dfrac{h}{v-t}\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Two uses of uniform labels. In each row the solid ticks separate the known groups and the dashed tick is the unobserved cut. Above, the displayed factor is a lower bound on joint retention. Below, it is an upper bound on losing a site or edge.}\label{fig:conditioning}
+\end{figure}
+
+\subsection{Two costs for the same change of endpoint}
+
+\leavevmode\phantomsection\label{n:simultaneous}%
+Combining the single-level estimate with~\eqref{eq:coordinate}
+gives, for fixed \(s\in I\) and all lattice points \(x,y\),
+\begin{equation}\label{eq:upper}
+ X_s(x,y)\le (s/t)^2\!
+      \left(C R^2 |x-y|_1+\EE[Z_x\mid\mathcal F_s]\right)
+ \quad\text{almost surely}.
+\end{equation}
+For fixed \(s\) take the intersection of these events over the
+countably many pairs. One may then evaluate the displayed bound
+at any realized pair, including one chosen with additional information.
+In particular
+\begin{equation}\label{eq:linear}
+ \EE X_s(0,z)\le C(1+|z|_1).
+\end{equation}
+
+\begin{lemma}[Endpoint costs]\label{le:endpoint}
+For \(x\in\Z^d\) and \(u<v\) in \(I\),
+\begin{equation}\label{eq:endpoint}
+ \EE X_u(x,P_v x)+\EE X_v(x,P_u x)\le Ch.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:lossvertex}%
+Write \(F=F_{P_v x}\) for the loss of the upper projection.
+Both costs vanish off \(F\). The radii \(R_a(x),R_u(x),R_v(x)\)
+are all bounded by \(R_t(x)\) since the graph grows. For the first cost use
+\eqref{eq:transfer} with the pair \(x,P_v x\). By
+\eqref{eq:loss}, \eqref{eq:coordinate} and~\eqref{eq:vacancy},
+\[
+ \EE X_u(x,P_v x)
+ \le (u/t)^2\frac{h}{v-t}
+       \EE\!\left[C R^2\sqrt d\,R_v(x)+Z_x\right]\le Ch.
+\]
+For the second cost the upper soup does not specify the pair.
+Apply~\eqref{eq:upper} at \(s=v\) first and use
+\(R_u(x)\le R_t(x)\). This yields
+\[
+ X_v(x,P_u x)
+ \le (v/t)^2\one_F
+      \left(C R^2\sqrt d\,R_t(x)+\EE[Z_x\mid\mathcal F_v]\right).
+\]
+Everything inside the parentheses is measurable in
+\(\mathcal F_{t,v}\), with bounded mean. Apply~\eqref{eq:loss}
+once more.
+\end{proof}
+
+A change of nearest vertex need not be reversed by projecting back, as Figure~\ref{fig:endpoints} shows.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=1.08cm]
+\foreach \h in {0,6.4} {
+ \begin{scope}[shift={(\h,0)}]
+ \draw[activepath] (0,2)--(2,2)--(2,0);
+ \foreach \a/\b in {0/2,1/2,2/2,2/1,2/0}
+  \node[fullnode] at (\a,\b) {};
+ \node[peg] at (0,0) {};
+ \node[below] at (0,0) {\(x\)};
+ \node[above] at (0,2) {\(P_u x\)};
+ \node[below] at (1,0) {\(P_v x\)};
+ \end{scope}}
+\node[peg] at (1,0) {};
+\draw[miss,requestarr] (0,.15)--(0,1.85);
+\draw[miss,requestarr] (1.15,0)--(1.85,0);
+\node[right] at (2.12,0) {\(P_u(P_vx)\)};
+\draw[activepath] (7.4,0)--(8.4,0);
+\node[fullnode] at (7.4,0) {};
+\draw[miss,requestarr] (6.55,0)--(7.25,0);
+\node at (1,-1.11) {\(X_u(x,P_vx)=4\)};
+\node at (7.4,-1.11) {\(X_v(x,P_ux)=5\)};
+\end{tikzpicture}
+\caption{The left graph has two vertices at distance two from \(x\). The lexicographic rule selects the upper one. The new vertex on the right, one step from \(x\), projects back to the lower right corner on the left. Open dots indicate unoccupied sites.}\label{fig:endpoints}
+\end{figure}
+
+\subsection{The intensity comparison on compact intervals}
+
+\leavevmode\phantomsection\label{n:geodesic}%
+Choose a shortest path \(\gamma_v\) in \(G_v\) from \(P_v0\)
+to \(P_v z\) by a deterministic rule, for example the first
+in lexicographic vertex order among the finitely many shortest
+paths. Its length is \(X_v\). For an edge \(e\) write \(X_s(e)\)
+for \(X_s\) between its two lattice endpoints.
+Prepend to \(\gamma_v\) a shortest coordinate walk from \(0\)
+to \(P_v0\). The result leaves any vertex at most twice, because
+each of its two pieces is simple. By Lemma~\ref{le:walk},
+\begin{equation}\label{eq:pathreserve}
+ \EE\sum_{e\in\gamma_v} X_t(e)
+ \le C R^2\EE[X_v+\sqrt d\, R_v(0)]+\EE Z_0
+ \le C(\EE X_v+1).
+\end{equation}
+A selected edge that survives has projected cost one.
+Concatenating at the common projections in \(G_u\) therefore gives
+\begin{align}
+ (X_u-X_v)_+
+ &\le X_u(0,P_v0)+X_u(z,P_v z)
+       +\sum_{e\in\gamma_v}\one_{F_e}X_u(e).
+       \label{eq:down}\\
+ (X_v-X_u)_+
+ &\le X_v(0,P_u0)+X_v(z,P_u z).
+       \label{eq:up}
+\end{align}
+For the second line use a shortest path at \(u\), which is
+still present at \(v\). For the sum in the first line apply
+\eqref{eq:transfer} and~\eqref{eq:loss} to each edge, and
+then~\eqref{eq:pathreserve}. Its expectation is bounded by
+\((u/t)^2 h C(\EE X_v+1)/(v-t)\).
+
+If \(z\ne0\), use two independent soups of intensity \(a/2\)
+inside \(\eta_v\), one to cover each of \(0,z\). Thus
+\(\EE X_v\ge (1-\exp\{-a\capacy(\{0\})/2\})^2>0\).
+If \(z=0\) both increments vanish. Together with
+Lemma~\ref{le:endpoint} this proves
+\begin{equation}\label{eq:pair}
+ \EE(X_u-X_v)_+\le Ch\,\EE X_v,\qquad
+ \EE(X_v-X_u)_+\le Ch .
+\end{equation}
+In particular, increasing \(C\) for nonzero \(z\) gives
+\(\EE|X_u-X_v|\le Ch\,\EE X_v\) for every \(z\).
+
+Figure~\ref{fig:geodesic} separates the initial walk used for the estimate from the edges that require repair.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.84cm,y=0.84cm]
+\draw[miss] (-1,0)--(-1,1)--(1,1);
+\draw[activepath] (1,1)--(3,1)--(3,2)--(8,2)--(8,1)--(12,1);
+\foreach \a/\b in {-1/0,-1/1,0/1}
+ \node[peg] at (\a,\b) {};
+\foreach \a/\b in {1/1,2/1,3/1,3/2,4/2,5/2,6/2,7/2,8/2,8/1,9/1,10/1,11/1,12/1}
+ \node[fullnode] at (\a,\b) {};
+\node[below] at (-1,0) {\(0\)};
+\node[below=2pt] at (1,1) {\(P_v0\)};
+\node[below=2pt] at (12,1) {\(P_v z\)};
+\node[above] at (5.5,2.18) {\(\gamma_v\)};
+\draw[miss] (4,1.74)--(4,.02)--(7,.02)--(7,1.74);
+\foreach \a in {4,7} \node[peg] at (\a,.02) {};
+\node[below] at (5.5,-.15) {rejoin at projections};
+\node[above] at (0,1.44) {prefix};
+\draw[gridedge] (4.34,1.77)--(4.66,2.23) (4.34,2.23)--(4.66,1.77)
+ (6.34,1.77)--(6.66,2.23) (6.34,2.23)--(6.66,1.77);
+\end{tikzpicture}
+\caption{The dashed prefix starts at a deterministic point. Its three open sites lie outside the upper graph. Crosses mark upper edges that disappear. Distances between lower projections can be concatenated along the entire segment, even if an interior vertex is missing. The lower path is schematic.}\label{fig:geodesic}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{th:lip} on compact intervals]
+Take \(z=ny\) in~\eqref{eq:pair}, divide the corresponding
+inequalities for differences of means by \(n\), and
+use~\eqref{eq:shape}. The upper bound for upward changes vanishes
+after division. This proves~\eqref{eq:lip} for integer vectors.
+Homogeneity gives the assertion for rational vectors and continuity
+of each norm gives it on \(\R^d\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:var}]
+Throughout \(I\), both projections lie in the two finite balls
+of respective radii \(R_a(0),R_a(z)\) about their sites. Only
+finitely many trajectories hit these balls by level \(b\), almost
+surely. This follows by first considering every deterministic
+integer radius. The projections are thus constant on finitely
+many successive intervals, taking their new values at the left
+endpoints. For each pair of projections its distance is finite
+at the first level where the pair is selected, by the simultaneous
+connectedness above. It can only decrease until a projection
+changes. All routes no longer than this initial distance lie in
+a finite ball. Local finiteness there gives a right-continuous
+step function with finitely many jumps. This applies also to
+an endpoint change at \(b\).
+
+Sum~\eqref{eq:pair} on successive dyadic refinements of \([u,v]\).
+For \(s\in[u,v]\) one has
+\(\EE X_s\le (1+C(v-s))\EE X_v\) by the first inequality there.
+The resulting bounds for the expectations of the positive and
+negative sums are \(Ch\) and \(Ch\,\EE X_v\), respectively.
+Under refinement the sums increase to the corresponding variations
+because there are finitely many jumps. Monotone convergence
+proves~\eqref{eq:variation}.
+\end{proof}
+
+The gain from refining a partition is visible in Figure~\ref{fig:variation}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.86cm,y=0.86cm]
+\draw[requestarr] (0,0)--(14,0) node[right] {level};
+\draw[requestarr] (0,0)--(0,3.85) node[above] {distance};
+\foreach \a/\b/\c in {0/1.4/2,2/3.15/5,5/.7/7,7/2.1/9,9/1.4/13}
+ {\draw[activepath] (\a,\b)--(\c,\b);
+ \node[fullnode] at (\a,\b) {};
+ \node[peg] at (\c,\b) {};}
+\node[fullnode] at (13,1.4) {};
+\foreach \a/\b/\c/\word in {2/1.4/3.15/{+5},5/3.15/.7/{-7},7/.7/2.1/{+4},9/2.1/1.4/{-2}}
+ {\draw[requestarr,shorten >=3pt,shorten <=3pt] (\a,\b)--(\a,\c);
+ \node[right=2pt] at (\a,{(\b+\c)/2}) {\(\word\)};}
+\foreach \a/\b in {0/u,13/v}\node[below=2pt] at (\a,0) {\(\b\)};
+\draw[miss] (13,.05)--(13,1.19);
+\foreach \a/\b in {.7/2,1.4/4,2.1/6,3.15/9} \node[left] at (0,\a) {\(\b\)};
+\end{tikzpicture}
+\caption{A finite jump path. Recording only the endpoints gives zero change. Refinement separates the two increases and the two decreases. Their sums are both nine.}\label{fig:variation}
+\end{figure}
+
+\section{How the constant depends on the intensity}\label{sec:small}
+
+At low intensity a repair at a single edge can be expensive.
+The reduction is to pay for a repair once per long segment,
+and to keep the chance of a repair small by counting trajectories
+on the segment.
+
+\subsection{The upper path at two scales}
+
+\leavevmode\phantomsection\label{n:scales}%
+Fix \(\varepsilon>0\), take \(v/2\le u<v\) and set \(t=v/4\).
+Throughout this section \(v\) is sufficiently small in terms of
+\(d,\varepsilon\). Choose \(\vartheta<1/2\) close to \(1/2\),
+then \(\upsilon,\zeta>0\) sufficiently small that
+\begin{equation}\label{eq:exponents}
+ \vartheta-\upsilon>2/d,\qquad
+ \delta=1-2\vartheta+\upsilon+2\zeta<\varepsilon.
+\end{equation}
+Use parameters admissible in~\cite[Section 8.2, (106)]{HLPS}.
+Their choices allow \(\vartheta\) arbitrarily close to \(1/2\)
+from below, followed by arbitrarily small positive
+\(\upsilon,\zeta\). This is where \(d>4\) is important.
+\leavevmode\phantomsection\label{n:upperlen}Define the two upper scales by
+\[
+ L=\lceil v^{-\vartheta}\rceil,\qquad
+ L_f=\lceil v^{-\vartheta+\upsilon}\rceil .
+\]
+Use the cells of Section~\ref{sec:reserve} with \(L\) in place
+of \(R\) on the upper graph. Keep
+\(R=\lceil t^{-1/2-\zeta}\rceil\) for the lower graph.
+In particular \(L/R\) tends to zero.
+
+\leavevmode\phantomsection\label{n:exception}%
+We use Proposition 7.7 of~\cite{HLPS}. Fix \(q_0>10+2d\).
+There are constants \(c,c_{q_0}>0\). Except in a set
+\(\mathcal B\) of exceptional cell indices, the following hold
+for the traversed graph at \(v\). All radii are measured from
+the cell center.
+\begin{enumerate}
+ \item Within radius \(L/2\), a path from the ball of radius
+ \(L/8\) to the part outside the ball of radius \(L/4\)
+ has at least \(cLL_f/\log L\) edges.
+ \item A vertex-simple path inside radius \(L/2\) has at most
+ \(c_{q_0}(\log L)^2\) changes of carrying excursion under
+ any assignment of carrying excursions to its steps.
+\end{enumerate}
+\leavevmode\phantomsection\label{n:excursion}Moreover, by~\cite[(93)]{HLPS}, simultaneously for every
+rooted animal \(A\) of these cells,
+\begin{equation}\label{eq:exception}
+ |A\cap\mathcal B|\le C v^{q_0}|A|+Z_*,
+ \qquad \EE Z_*\le C v^{q_0}.
+\end{equation}
+Here the excursions start on entering the larger ball of radius
+\(L\) and finish on exiting the still larger ball specified there.
+Every edge traversed inside radius \(L/2\) can be assigned such
+an excursion of its chosen carrier. A change of trajectory forces
+a change of excursion. The formulation in terms of the existence
+of a violating assignment in~\cite[Proposition 7.7]{HLPS} gives
+the second assertion for every assignment outside the exceptional
+cells.
+
+The available range for the exponents is shown in Figure~\ref{fig:scales}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+\draw[requestarr] (0,0)--(14.9,0) node[right] {exponent};
+\foreach \a/\b in {1/{2/d},5/{\vartheta-\upsilon},8/{\vartheta},10/{1/2},13/{1/2+\zeta}}{
+ \draw[gridedge] (\a,-.13)--(\a,.13);
+ \node[below=5pt] at (\a,0) {\(\b\)};
+}
+\foreach \a/\b in {5/L_f,8/L,13/R}{
+ \draw[activepath] (\a,.17)--(\a,1.02);
+ \node[above] at (\a,1.09) {\(\b\)};
+}
+\draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (5.13,.66)--(7.87,.66);
+\node[above] at (6.5,.67) {\(\upsilon\)};
+\draw[miss] (10,.17)--(10,1);
+\draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (10.13,.66)--(12.87,.66);
+\node[above] at (11.5,.67) {\(\zeta\)};
+\end{tikzpicture}
+\caption{Order of the powers of \(v^{-1}\), before rounding and ignoring constant factors. The fine scale must still clear \(2/d\). The space between that threshold and \(1/2\) disappears in dimension four.}\label{fig:scales}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:segment}%
+Put
+\[
+ m=\left\lfloor\frac{cLL_f}{2\log L}\right\rfloor,\qquad
+ K_*=2+c_{q_0}(\log L)^2 .
+\]
+Take \(v\) sufficiently small that \(m\ge1\). Write \(D=X_v\),
+and let \(H=|P_v0|_1\) be the length of the initial coordinate
+walk from the origin. Select a carrier for each edge of
+\(\gamma_v\) using \(\mathcal F_v\). Divide \(\gamma_v\)
+into consecutive segments of length \(m\), allowing a shorter
+final segment. Call a segment good when it stays within radius
+\(L/2\) of the center of its starting cell and uses at most
+\(K_*\) distinct assigned trajectories. This decision uses
+only the upper soup.
+
+If a segment leaves that half ball, truncate it at the first
+vertex strictly outside radius \(L/4\). It starts within \(L/64\)
+of the center and the truncation ends within \(L/4+1<L/2\).
+The first assertion above fails. If the segment stays in the half
+ball and uses more than \(K_*\) trajectories, its number of
+switches violates the second assertion. Thus every bad segment
+starts in an exceptional cell.
+
+A trajectory can return as a carrier after a switch, as in Figure~\ref{fig:switches}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.75cm,y=0.75cm]
+\foreach \a in {0,...,16} \draw[gridedge] (\a,0)--(\a,-.14);
+\draw[gridedge] (0,0)--(16,0);
+\foreach \a/\b/\h in {0/3/2.85,3/5/1.8,5/9/2.85,9/12/.75,12/16/1.8} {
+ \draw[activepath] (\a,\h)--(\b,\h);
+ \node[fullnode] at (\a,\h) {};
+ \node[peg] at (\b,\h) {};
+}
+\foreach \a/\b/\c in {3/2.85/1.8,5/1.8/2.85,9/2.85/.75,12/.75/1.8}
+ {\draw[miss] (\a,\b)--(\a,\c) (\a,.05)--(\a,.35);
+  \node[below] at (\a,-.15) {\(\a\)};}
+\foreach \a/\b in {2.85/1,1.8/2,.75/3} \node[left=6pt] at (0,\a) {carrier \(\b\)};
+\node[below] at (0,-.15) {\(0\)};
+\node[below] at (16,-.15) {\(16\)};
+\node at (8,-1.18) {position along the segment};
+\end{tikzpicture}
+\caption{Four changes of carrier but only three distinct trajectories. The loss probability is bounded by counting the latter. In general their number is at most one plus the number of switches.}\label{fig:switches}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:bad}%
+Write \(B_*\) for the total number of edges in bad segments.
+The cells met by the initial walk and \(\gamma_v\) form a
+rooted animal of at most \(1+H+D\) cells. The starting vertices
+of segments are distinct and a cell contains at most \(C L^d\)
+vertices. It follows from~\eqref{eq:exception} that
+\begin{align}
+ B_* &\le C m L^d\bigl(v^{q_0}(1+H+D)+Z_*\bigr),\nonumber\\
+ \EE B_* &\le C m^{-1}(1+\EE H+\EE D).
+                       \label{eq:bad}
+\end{align}
+The last step uses boundedness of \(m^2L^d v^{q_0}\).
+Any auxiliary randomness used for~\eqref{eq:exception} is
+needed only for this estimate.
+
+\subsection{Grouping edges for repair}
+
+\leavevmode\phantomsection\label{n:intervals}%
+Use each good segment as one interval and each edge of each bad
+segment as a separate interval. Write \(a_i,b_i\) for the two
+vertices at the ends of interval \(i\), in path order.
+There are at most \(D/m+1+B_*\) intervals. Both vertices
+are within \(R\) of the center of the \(R\)-cell of \(a_i\),
+since \(|a_i-b_i|\le L\) and \(L/R\to0\).
+The number of interval starts in one such cell is bounded by
+\(C R^d\) by vertex simplicity.
+
+Apply~\eqref{eq:animal} at \(t\) with \(\beta=2\) and any
+\(q>d(1/2+\zeta)\). Again take the cells of the augmented path,
+now with weights equal to the numbers of interval starts. By
+\eqref{eq:bad},
+\begin{align}
+ \EE\sum_i X_t(a_i,b_i)
+ &\le C R^2(1+\EE D/m+\EE B_*)+
+               C t^2(1+\EE H+\EE D) \nonumber\\
+ &\le C(R^2/m)\EE D+C_v .                 \label{eq:intervalcost}
+\end{align}
+Here \(R^2/m\ge1\) for small \(v\).
+The constants written \(C\) are uniform for these \(v\).
+\leavevmode\phantomsection\label{n:cv}%
+The term \(C_v\) may depend on \(v\) but is finite by
+\eqref{eq:vacancy} and independent of \(z\) and \(u\).
+
+Figure~\ref{fig:repartition} gives one such subdivision.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+\foreach \a/\b in {0/4,4/8,8/12,12/16,16/18} {
+ \draw[gridedge] (\a,1.75) rectangle (\b,2.35);
+ \draw[gridedge] (\a,.05) rectangle (\b,.65);
+}
+\foreach \a in {4,5,6,7} {
+ \draw[gridedge] (\a,.05) rectangle (\a+1,.65);
+ \draw[miss] (\a+.05,1.8)--(\a+.95,2.3);
+}
+\foreach \a in {2,10,14} {
+ \node at (\a,2.05) {good};
+ \node at (\a,.35) {one repair};}
+\node[above] at (6,2.52) {exceptional};
+\node[above] at (17,2.52) {tail};
+\node at (17,2.05) {good};
+\node at (17,.35) {one};
+\foreach \a in {2,6,10,14,17}
+ \draw[requestarr] (\a,1.6)--(\a,.8);
+\foreach \a in {0,4,8,12,16,18}
+ \node[below] at (\a,-.02) {\(\a\)};
+\end{tikzpicture}
+\caption{A partition with \(m=4\), shown only to illustrate the bookkeeping. Each good segment, including the short last one, gets one repair interval. The four edges of the bad segment are treated singly.}\label{fig:repartition}
+\end{figure}
+
+\begin{proof}[Proof of the small-intensity estimate in Theorem~\ref{th:lip}]
+\leavevmode\phantomsection\label{n:lost}%
+Let \(E_i\) be the event that at least one assigned trajectory of
+interval \(i\) is missing at level \(u\). A trajectory retained
+at \(t\) cannot be missing. Each other assigned trajectory has
+conditional probability \(h/(v-t)\) of being missing, given
+\(\mathcal F_{t,v}\). Hence
+\[
+ \PP(E_i\mid\mathcal F_{t,v})\le K_* h/(v-t).
+\]
+If \(E_i\) fails, follow the original interval. Otherwise apply
+\eqref{eq:transfer} with \(x=a_i,y=b_i,E=E_i\).
+Lemma~\ref{le:endpoint} on \([v/2,v]\) bounds the mean cost at
+each endpoint uniformly in \(z\). Since \(u/t\le4\), concatenation and
+\eqref{eq:intervalcost} give
+\[
+ \EE X_u\le \EE D + C(K_*h/v)(R^2/m)\EE D+C_v .
+\]
+We used \(h/v\le1\) to absorb the term independent of
+separation in an enlarged \(C_v\). At fixed \(u,v\), take the limit
+in~\eqref{eq:shape} and use
+\[
+ K_* R^2/m\le C(\log(1/v))^3 v^{-\delta}
+                  \le C_\varepsilon v^{-\varepsilon}
+\]
+by~\eqref{eq:exponents}. The lower inequality follows from
+the compact-interval result. Extension to all vectors is as before.
+\end{proof}
+
+\subsection{The power one}
+
+\leavevmode\phantomsection\label{n:logderiv}%
+For a fixed nonzero \(x\in\R^d\), define
+\(g_x(v)=-(\log\rho_v(x))'\) at points of differentiability,
+and give it value zero elsewhere. The logarithm is locally
+Lipschitz by~\eqref{eq:lip}. Thus \(g_x\ge0\) and, for every
+\(\varepsilon>0\), almost everywhere at small \(v\),
+\[
+ g_x(v)\le C_\varepsilon v^{-1-\varepsilon}.
+\]
+The exponent cannot be replaced by a value below one.
+
+\begin{corollary}\label{co:log}
+\leavevmode\phantomsection\label{n:logavg}For every \(b>0\) and \(x\ne0\),
+\begin{equation}\label{eq:power}
+ \lim_{a\downarrow0}
+   \frac{\int_a^b v g_x(v)\,\dd v/v}{\log(b/a)}=\frac12,
+ \qquad
+ \mathop{\mathrm{ess\,limsup}}_{v\downarrow0}
+   \frac{\log(1+g_x(v))}{\log(1/v)}=1 .
+\end{equation}
+The first convergence is uniform in direction.
+\end{corollary}
+
+\begin{proof}
+The numerator in the first expression equals
+\(\log\rho_a(x)-\log\rho_b(x)\).
+\leavevmode\phantomsection\label{n:lower}By~\cite[Theorems 1 and 2]{HTPR}, in the form of~\cite[(2)]{HLPS},
+for each \(\varepsilon>0\) and all sufficiently small \(a\),
+\[
+ c_\varepsilon a^{-1/2+\varepsilon}|x|
+       \le\rho_a(x)\le C a^{-1/2}|x|.
+\]
+The norm at \(b\) is uniformly comparable to the Euclidean norm.
+Taking logarithms and sending \(\varepsilon\) to zero proves the
+first limit. For every sufficiently small neighborhood of zero
+there is a subset of positive measure on which \(v g_x(v)>1/4\),
+or the first limit would be at most \(1/4\). This proves the
+lower bound for the essential upper limit. For the upper bound
+use~\eqref{eq:dilute} with a countable sequence of positive
+\(\varepsilon\) tending to zero.
+\end{proof}
+
+For example, even the shorter interval from \(a\) to
+\(\sqrt a\) has the same limiting average. Put \(b=1\) in
+the first limit and use it twice, with lower endpoints \(a\)
+and \(\sqrt a\). Subtracting the integrals gives
+\[
+ \lim_{a\downarrow0}
+ \frac{\displaystyle\int_a^{\sqrt a} v g_x(v)\,\dd v/v}
+      {\tfrac12\log(1/a)}=\frac12.
+\]
+Thus for every sufficiently small \(a\) there is a set of
+positive measure in \([a,\sqrt a]\) where
+\(v g_x(v)>1/2-\varepsilon\). The argument uses a window
+growing in logarithmic length, as in Figure~\ref{fig:halflog}.
+It gives no pointwise asymptotic for \(v g_x(v)\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[requestarr] (0,0)--(12.5,0);
+\foreach \x/\k in {0/8,1.5/7,3/6,4.5/5,6/4,7.5/3,9/2,10.5/1}
+ \draw[gridedge] (\x,-.10)--(\x,.10) node[below=5pt] {\(2^{-\k}\)};
+\draw[gridedge] (12,-.1)--(12,.10) node[below=5pt] {\(1\)};
+\draw[activepath] (0,2.12)--(12,2.12);
+\foreach \x in {0,12} \node[fullnode] at (\x,2.12) {};
+\node[above] at (6,2.12) {\(\log\rho_a(x)-\log\rho_1(x)\)};
+\draw[activepath] (0,.43) rectangle (6,1.30);
+\draw[gridedge] (6,.43) rectangle (12,1.30);
+\node at (3,.86) {\(\log\rho_a(x)-\log\rho_{\sqrt a}(x)\)};
+\node at (9,.86) {\(\log\rho_{\sqrt a}(x)-\log\rho_1(x)\)};
+\draw[miss] (0,1.34)--(0,2.05);
+\draw[miss] (6,1.34)--(6,2.05);
+\draw[miss] (12,1.34)--(12,2.05);
+\node[below] at (0,-.65) {\(a\)};
+\node[below] at (6,-.65) {\(\sqrt a\)};
+\end{tikzpicture}
+\caption{The intensity on a logarithmic scale, with \(a=2^{-8}\)
+for illustration. Each half has length \(\tfrac12\log(1/a)\).
+The labels give the integrals of \(v g_x(v)\) with respect to
+\(\dd v/v\). Subtract the right integral from the full integral
+to recover the one in the heavy frame.}\label{fig:halflog}
+\end{figure}
+
+
+\section{Response to the addition of a trajectory}\label{sec:response}
+
+For a fixed displacement the mean distance has derivatives of
+every order. We first obtain the tail estimate that makes the
+calculation local to sufficient accuracy.
+
+\subsection{A cutoff with a small error}
+
+\leavevmode\phantomsection\label{n:decay}%
+In this section \(z\) is fixed. Constants may depend on \(z\)
+unless uniformity is specified. For every \(A>0\),
+\begin{equation}\label{eq:tail}
+ \sup_{s\in I}\PP(X_s>n)\le C_{A,z}n^{-A}
+ \qquad(n=1,2,\ldots).
+\end{equation}
+\leavevmode\phantomsection\label{n:taillevel}To see this, use
+\(t=n^{-1/(2+4\zeta)}\), which is less than \(a/2\) for large
+\(n\). For any chosen \(\beta>0\),~\eqref{eq:coordinate} gives
+\[
+ X_t\le C_\beta t^{-1-2\zeta}|z|_1+Z_0,\qquad
+ \EE Z_0\le t^\beta
+\]
+for sufficiently large \(n\). The deterministic term is at
+most \(n/2\), since \(t^{-1-2\zeta}=\sqrt n\).
+Given \(\mathcal F_s\), on \(\{X_s>n\}\) the two witnesses
+in Lemma~\ref{le:witness} ensure \(X_t>n\) with conditional
+probability at least \((t/s)^2\). Consequently
+\[
+ \PP(X_s>n)\le (s/t)^2\PP(X_t>n)\le 2b^2 t^{\beta-2}/n .
+\]
+Choose \(\beta\) sufficiently large in terms of \(A\). In particular
+all moments are finite uniformly on \(I\).
+
+
+\leavevmode\phantomsection\label{n:truncate}%
+For a positive integer \(l\), query the graph on
+\(B(0,l)\cup B(z,l)\), including all traversed edges with both
+endpoints in the union. If the projections are within \(l/4\)
+of the respective sites, compute their distance in this restricted
+graph. Output it if it is at most \(l/2\). In any other case
+output zero. \phantomsection\label{n:localoutput}Denote this output by \(X^{[l]}_s\). The proximity
+test can be made locally, including all ties. A path of length
+at most \(l/2\) starting at the first projection, when the test
+passes, lies entirely in \(B(0,3l/4)\). Thus a nonzero output
+is exact and the only possible error is an omitted distance.
+By~\eqref{eq:vacancy}, \eqref{eq:tail} and Cauchy--Schwarz with
+the uniform fourth moment,
+\begin{equation}\label{eq:trunc}
+ 0\le X^{[l]}_s\le X_s,\qquad
+ \sup_{s\in I}\|X_s-X^{[l]}_s\|_2\le C_{A,z}l^{-A}
+ \quad\text{for every }A>0 .
+\end{equation}
+\leavevmode\phantomsection\label{n:moment}%
+Here \(\|\cdot\|_p=(\EE|\cdot|^p)^{1/p}\) for \(1\le p<\infty\).
+
+Figure~\ref{fig:cutoff} shows the margin left by the two cutoff tests.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1.04cm]
+\draw[gridedge] (0,0) circle (2.352);
+\draw[gridedge] (1.372,0) circle (2.352);
+\draw[miss] (0,0) circle (1.764);
+\foreach \x in {0,1.372} {\draw[dotted] (\x,0) circle (.588);}
+\draw[activepath] (.392,0)--(.392,.196)--(1.176,.196)--(1.176,0);
+\foreach \x in {.392,.588,.784,.980,1.176}
+ \node[fullnode,inner sep=0pt,minimum size=2.5pt] at (\x,.196) {};
+\node[fullnode,inner sep=0pt,minimum size=2.5pt] at (.392,0) {};
+\node[fullnode,inner sep=0pt,minimum size=2.5pt] at (1.176,0) {};
+\node[peg,inner sep=0pt,minimum size=2.5pt,label=below:\(0\)] at (0,0) {};
+\node[peg,inner sep=0pt,minimum size=2.5pt,label=below:\(z\)] at (1.372,0) {};
+\draw[gridedge] (-2.352,0)--(-.65,0);
+\node[above] at (-1.45,0) {\(l\)};
+\draw[gridedge] (4.3,.95)--(5.2,.95);
+\node[right] at (5.3,.95) {queried balls};
+\draw[miss] (4.3,0)--(5.2,0);
+\node[right] at (5.3,0) {radius \(3l/4\) about \(0\)};
+\draw[dotted] (4.3,-.95)--(5.2,-.95);
+\node[right] at (5.3,-.95) {projection search, radius \(l/4\)};
+\end{tikzpicture}
+\caption{The cutoff test with \(l=12\), drawn in a coordinate plane. The two sites are seven lattice units apart. The marked path has six edges. Any path of at most six edges starting at the first projection stays in the dashed ball by the triangle inequality.}\label{fig:cutoff}
+\end{figure}
+
+\subsection{Smoothness of the finite mean}
+
+\leavevmode\phantomsection\label{n:addone}%
+For a functional \(F\) of the trajectory configuration \(\eta\)
+define the difference
+\[
+ D_w F(\eta)=F(\eta+\delta_w)-F(\eta),
+\]
+where \(\delta_w\) adds one copy of \(w\). Write \(X\) and
+\(X^{[l]}\) for the distance and its cutoff as functionals, with
+the displacement \(z\) understood. Define the distance to be zero
+on the exceptional configurations where a projection or a connection
+does not exist. The argument below shows that this convention has
+no effect on the integrals. For \(k\ge1\) let
+\(\mathbf w=(w_1,\ldots,w_k)\) and let \(\nu^k\) denote the
+\(k\)-fold product measure.
+
+\begin{theorem}\label{th:response}
+\leavevmode\phantomsection\label{n:sderiv}%
+The function \(s\mapsto\EE X_s\) belongs to \(C^\infty(0,\infty)\).
+For every integer \(k\ge1\),
+\begin{equation}\label{eq:derivative}
+ \frac{\dd^k}{\dd s^k}\EE X_s
+  =\int \EE[D_{w_1}\cdots D_{w_k}X(\eta_s)]\,
+                                      \nu^k(\dd\mathbf w).
+\end{equation}
+The integral of the expectation of the absolute difference is
+finite and locally bounded in \(s\).
+\end{theorem}
+
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:affected}%
+We first differentiate at a fixed cutoff, then sum over dyadic scales.
+Let \(\mathcal K_l\) be the set of trajectories hitting the
+union of the two balls in the cutoff construction and put
+\(M_l=\nu(\mathcal K_l)\). The capacity formula gives
+\(M_l\le C_d(1+l)^d\), simply by counting sites. Here \(C_d\) depends only on \(d\).
+\leavevmode\phantomsection\label{n:product}For a bounded
+functional \(F\) depending only on \(\eta_s\) restricted to
+\(\mathcal K_l\), write its mean as
+\[
+ e^{-s M_l}\sum_{j=0}^\infty \frac{s^j}{j!}
+   \int_{\mathcal K_l^j}
+   F\left(\sum_{i=1}^j\delta_{w_i}\right)\nu^j(\dd\mathbf w).
+\]
+Here \(\mathcal K_l^j\) is the product of \(j\) copies of the hitting
+set. For \(j=0\) the integral means the value at the empty configuration.
+Termwise differentiation on bounded intervals is justified by
+the exponential series. The derivative of the sum inserts one
+trajectory and differentiation of the prefactor subtracts the
+unmodified functional integrated against the same measure.
+Iterating gives~\eqref{eq:derivative} for \(F\) with the
+integral restricted to \(\mathcal K_l^k\), the finite-measure
+case of Poisson perturbation~\cite[Chapter 19]{LP}.
+
+\leavevmode\phantomsection\label{n:mecke}%
+For \(F=X^{[2l]}-X^{[l]}\), set \(M=M_{2l}\) and
+\(N=\eta_s(\mathcal K_{2l})\), a Poisson variable of mean \(sM\).
+The falling factorial \((N)_j=N(N-1)\cdots(N-j+1)\)
+counts ordered selections of \(j\) distinct atoms, with
+\((N)_0=1\). The multiple difference vanishes if even one added
+trajectory misses both larger balls. Restrict to
+\(\mathcal K_{2l}^k\) before expanding. The multivariate Mecke
+identity~\cite[Theorem 4.4]{LP} gives the following bound, with a constant
+\(C_{k,I}\) depending only on \(k\) and the interval \(I\).
+\begin{align}
+ \int \EE |D_{w_1}\cdots D_{w_k}F(\eta_s)|\,\nu^k(\dd\mathbf w)
+ &\le\sum_{j=0}^k \binom{k}{j} M^{k-j}s^{-j}
+         \EE[|F(\eta_s)|(N)_j] \nonumber\\
+ &\le C_{k,I}(1+M)^k\|F(\eta_s)\|_2 .
+                                      \label{eq:mecke}
+\end{align}
+Indeed, a term with \(j\) insertions integrates out the other
+\(k-j\) arguments and then selects \(j\) atoms of the process.
+Here \(s^{-j}\) changes the intensity factors \(s\nu\)
+back to \(\nu\). For the second line use Cauchy--Schwarz and
+\leavevmode\phantomsection\label{n:countmoment}\(\EE (N)_j^2\le C_j(1+sM)^{2j}\), obtained by counting the
+possible overlap of two ordered selections.
+
+Figure~\ref{fig:mecke} illustrates a pair of selections sharing two atoms.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {1,...,6} {
+ \draw[gridedge] (1.6*\i,0) circle (.20);
+ \node[below] at (1.6*\i,-.22) {\(\i\)};
+}
+\foreach \i/\j in {1/2,2/5,3/3}
+ \draw[requestarr] (2*\i+1,1.50) node[above] {\(\i\)}--(1.6*\j,.25);
+\foreach \i/\j in {1/5,2/6,3/2}
+ \draw[requestarr] (2*\i+1,-1.80) node[below] {\(\i\)}--(1.6*\j,-.74);
+\foreach \i in {2,5}\node[fullnode] at (1.6*\i,0) {};
+\node[right] at (10,1.7) {first triple};
+\node[right] at (10,0) {six atoms};
+\node[right] at (10,-2) {second triple};
+\end{tikzpicture}
+\caption{Two ordered triples in \((N)_3^2\) can share atoms. Here \((2,5,3)\) and \((5,6,2)\) share two, so the union involves four distinct atoms. Grouping pairs by these coincidences bounds the second moment in~\eqref{eq:mecke}.}\label{fig:mecke}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:dyadic}%
+Take \(l=2^i\), \(i=0,1,\ldots\).
+For every fixed \(k\),~\eqref{eq:trunc} with \(A>dk+1\)
+makes~\eqref{eq:mecke} summable over these radii, uniformly
+in \(s\in I\). Hence the series of mean increments and each
+of its derivative series converge uniformly on \(I\).
+Their sum, with the initial cutoff added, is smooth.
+
+\leavevmode\phantomsection\label{n:eventual}%
+To identify the integrated differences, fix \(s\). Almost surely
+\(X^{[l]}(\eta_s)=X(\eta_s)\) for all sufficiently large \(l\).
+For tuples of trajectories in \(\mathcal K_r^k\) at any fixed
+integer \(r\), apply the same Mecke identity to the indicator of
+failure of this eventual equality after adding a specified subset
+of the tuple. Its integral is zero, because the original failure
+event is null even when weighted by any finite falling factorial
+of the number of trajectories meeting the two balls of radius \(r\).
+There are finitely many subsets, and the sets \(\mathcal K_r^k\)
+exhaust the product space. Thus the almost everywhere limit of
+the differences is the asserted difference of \(X\). Summability
+in~\eqref{eq:mecke} gives convergence in the integral of the
+absolute value as well. This proves the formula and the claimed
+bound.
+\end{proof}
+
+\subsection{The two signs and the limit in the intensity variable}
+
+\leavevmode\phantomsection\label{n:signs}%
+Define the mean rates of upward and downward changes, \(A_+(s,z)\)
+and \(A_-(s,z)\), by
+\[
+ A_\pm(s,z)=\int\EE\bigl(\pm D_w X(\eta_s)\bigr)_+\,\nu(\dd w).
+\]
+Each is continuous in \(s>0\). For the cutoff this follows by
+the finite Poisson series, since the integral of the bounded
+difference involves only \(\mathcal K_l\). The error tends to
+zero uniformly on \(I\) by the first-order case of~\eqref{eq:mecke}
+summed over dyadic scales, since the positive part is 1-Lipschitz.
+The two rates determine the variation through
+\begin{equation}\label{eq:rate}
+ \EE\pairvar_{[u,v]}X_\bullet
+          =\int_u^v A_\pm(s,z)\,\dd s .
+\end{equation}
+Indeed, almost surely all labels are distinct, by countable
+exhaustion by sets of finite intensity. The finite determination
+in the proof of Theorem~\ref{th:var} identifies every jump with
+one arriving trajectory. Sum the positive or negative increments
+over arrivals in \((u,v]\) and apply the marked Mecke identity
+\cite[Theorem 4.1]{LP} to this nonnegative sum. At a deterministic
+insertion time \(s\), the remaining process has no label \(s\)
+almost surely. Its left limit agrees with the value at \(s\),
+which gives exactly~\eqref{eq:rate}.
+By continuity, Theorem~\ref{th:var} yields for every \(s\in I\)
+\begin{equation}\label{eq:density}
+  A_+(s,z)\le C,\qquad A_-(s,z)\le C\,\EE X_s .
+\end{equation}
+These constants are again independent of \(z\).
+
+\begin{corollary}\label{co:weak}
+\leavevmode\phantomsection\label{n:weak}%
+For a fixed \(y\in\Z^d\) and \(s\in I\) put
+\(f_n(s)=n^{-1}\EE X_s(0,ny)\) and \(f(s)=\rho_s(y)\).
+Then \(f_n\to f\) uniformly, \(A_+(s,ny)/n\to0\) uniformly,
+and
+\begin{equation}\label{eq:weak}
+ \frac{A_-(\cdot,ny)}{n}\to -f'
+       \quad\text{weakly star in }L^\infty(I).
+\end{equation}
+This last convergence means convergence of integrals against
+every test function in \(L^1(I)\).
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:linear} and~\eqref{eq:pair}, the functions \(f_n\)
+are uniformly Lipschitz. They converge pointwise by~\eqref{eq:shape},
+hence uniformly by a finite mesh argument. Both normalized rates
+are bounded by~\eqref{eq:density} and the first tends uniformly
+to zero. \phantomsection\label{n:weakslope}Since \(n f_n'=A_+(\cdot,ny)-A_-(\cdot,ny)\),
+integration gives
+\[
+ \lim_{n\to\infty}\int_u^v A_-(s,ny)\,\frac{\dd s}{n}
+              = f(u)-f(v)=\int_u^v -f'(s)\,\dd s .
+\]
+Approximation of an integrable test function in \(L^1(I)\)
+by step functions proves~\eqref{eq:weak}.
+\end{proof}
+
+\leavevmode\phantomsection\label{n:lebesgue}%
+Thus one may average the shortening rate over a small interval,
+take the large-distance limit and finally shrink the interval
+to a Lebesgue point of \(f'\). The argument gives no pointwise
+limit of the rates in~\eqref{eq:weak}.
+
+The difference between the two types of convergence matters here.
+Consider a deterministic example on \([1,2]\), independent of
+the random graph. \phantomsection\label{n:tentrate}Divide the interval into
+\(n\) equal cells. On each cell take a continuous triangular
+rate, zero at the endpoints, two at the midpoint and linear on
+each half. The integral over any complete cell equals its length.
+Consequently the integral from 1 to any point differs from the
+length of that interval by at most \(1/n\). These rates converge
+to 1 in the weak star topology by the preceding argument. Yet at \(3/2\)
+the values alternate between two and zero with the parity of
+\(n\). Figure~\ref{fig:tentrate} shows this oscillation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\n in {0/3,7/6}{
+ \begin{scope}[shift={(\dx,0)}]
+  \draw[requestarr] (0,0)--(5.8,0);
+  \draw[requestarr] (0,0)--(0,2.65);
+  \foreach \y/\tickmark in {0/0,1.1/1,2.2/2}
+    \node[left] at (0,\y) {\(\tickmark\)};
+  \foreach \x/\labelx in {0/1,2.7/{3/2},5.4/2}
+    \draw[gridedge] (\x,0)--(\x,-.08) node[below] {\(\labelx\)};
+  \draw[miss] (0,1.10)--(5.4,1.10);
+  \draw[densely dotted] (2.7,0)--(2.7,2.24);
+  \foreach \i in {1,...,\n}{
+   \draw[activepath] ({5.4*(\i-1)/\n},0)--({5.4*(\i-.5)/\n},2.2)
+     --({5.4*\i/\n},0);
+  }
+  \node at (2.70,2.82) {\(n=\n\)};
+ \end{scope}
+}
+\node[fullnode] at (2.7,2.2) {};
+\node[fullnode] at (9.7,0) {};
+\end{tikzpicture}
+\caption{A test for the conclusion of Corollary~\ref{co:weak}.
+In each cell the areas above and below the dashed line balance.
+The dots mark the rate at the same point in both examples.
+These triangular functions illustrate the integral argument.}\label{fig:tentrate}
+\end{figure}
+
+
+\section{A shape theorem in the common coupling}\label{sec:uniform}
+
+The estimate on a single displacement also controls all the pairs
+in a large box. There are two uniformity issues. The starting point
+can move with the box, and the level can be chosen after the whole
+process has been observed. We handle the second issue by freezing
+the projections at the lowest level in the interval.
+
+\leavevmode\phantomsection\label{n:boxes}%
+Write \(Q_n=[-n,n]^d\cap\Z^d\). In this section convergence means
+both almost sure convergence and convergence in \(L^p\) for each
+\(1\le p<\infty\).
+
+\begin{theorem}[All pairs and all levels]\label{th:box}
+\leavevmode\phantomsection\label{n:boxtarget}%
+For each \(I=[a,b]\subseteq(0,\infty)\),
+\begin{equation}\label{eq:box}
+ \frac1n\sup_{s\in I}\max_{x,y\in Q_n}
+  \left|X_s(x,y)-\rho_s(y-x)\right|\to0 .
+\end{equation}
+\leavevmode\phantomsection\label{n:vartarget}For either \(\mathcal V=\negv\) or \(\mathcal V=\totv\),
+\begin{equation}\label{eq:boxvariation}
+ \frac1n\sup_{a\le u<v\le b}\max_{x,y\in Q_n}
+ \left|\mathcal V_{[u,v]}X_\bullet(x,y)
+  -\bigl(\rho_u(y-x)-\rho_v(y-x)\bigr)\right|\to0 .
+\end{equation}
+The largest jump in absolute value over these pairs in \((a,b]\),
+divided by \(n\), tends to zero.
+\end{theorem}
+
+\subsection{At the moments when the graph changes}
+
+\leavevmode\phantomsection\label{n:arrival}%
+For every \(A>0\) we claim
+\begin{equation}\label{eq:alltail}
+ \sup_{|z|_1\le n^{1/4}}
+ \PP\!\left(\sup_{s\in I} X_s(0,z)>n\right)\le C_A n^{-A}.
+\end{equation}
+First, the proof of~\eqref{eq:tail} works for these displacements
+with a common constant. Indeed the term \(C_\beta\sqrt n\,|z|_1\)
+is at most \(C_\beta n^{3/4}\).
+The remaining problem is to take the supremum inside the probability.
+
+\leavevmode\phantomsection\label{n:eventn}%
+Let \(B_n^*\) be the following event for a configuration of
+trajectories. At least one projection has radius greater than \(n\),
+or there is no path of length at most \(n\) between the two projections
+inside \(B(0,2n)\cup B(z,2n)\). As before, an edge with both ends
+in this union is counted only if it was traversed. Whenever the first
+projection is within \(n\) of \(0\), every such path in the full
+graph stays inside \(B(0,2n)\). Thus \(B_n^*\) covers the event of
+distance greater than \(n\), and~\eqref{eq:vacancy} together with
+the fixed-level bound gives
+\(\sup_{s\in I}\PP(\eta_s\in B_n^*)\le C_A n^{-A}\) for every \(A>0\).
+
+\leavevmode\phantomsection\label{n:arrk}%
+Only trajectories hitting the union can affect this event.
+Call their set \(K_n\) and their count at level \(s\) by
+\(\eta_s(K_n)\). Its mean is \(s\nu(K_n)\), with \(\nu(K_n)\le C n^d\),
+by summing over the sites. If the event occurs at any level,
+it occurs at \(a\) or just as one of the finitely many trajectories
+in \(K_n\) arrives. By the marked Mecke formula, the expected number
+of arrivals in \((a,b]\) leaving the process in \(B_n^*\) is
+\begin{align}
+ &\int_a^b\!\int_{K_n}
+ \PP(\eta_s+\delta_w\in B_n^*)\,\nu(\dd w)\,\dd s \notag\\
+ &\qquad=\int_a^b \frac1s
+ \EE\bigl[\eta_s(K_n)\one_{\{\eta_s\in B_n^*\}}\bigr]\,\dd s .
+ \label{eq:arrival}
+\end{align}
+The second equality uses Mecke again, now at a deterministic level
+with intensity \(s\nu\). \phantomsection\label{n:countnorm}The \(L^2\) norm of the count is at most
+\(C(1+n^d)\). Cauchy--Schwarz and the freedom to increase the
+exponent in the fixed-level estimate prove~\eqref{eq:alltail}.
+
+In Figure~\ref{fig:arrival}, only the second and fourth arrivals leave the indicator at one.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[requestarr] (0,0)--(12.75,0) node[right] {level};
+\foreach \x in {0,12} \draw[gridedge] (\x,-.11)--(\x,2.05);
+\node[below] at (0,-.13) {\(a\)};
+\node[below] at (12,-.13) {\(b\)};
+\foreach \x/\i in {1/1,2.6/2,5.98/3,6.32/4,10.5/5}{
+ \draw[miss] (\x,0)--(\x,1.87);
+ \fill (\x,0) circle (.055);}
+\draw[activepath] (0,.57)--(2.6,.57) (2.6,1.87)--(5.98,1.87)
+ (5.98,.57)--(6.32,.57) (6.32,1.87)--(10.5,1.87) (10.5,.57)--(12,.57);
+\foreach \x/\y in {0/.57,2.6/1.87,5.98/.57,6.32/1.87,10.5/.57,12/.57}
+ \node[fullnode] at (\x,\y) {};
+\foreach \x/\y in {2.6/.57,5.98/1.87,6.32/.57,10.5/1.87}
+ \node[peg] at (\x,\y) {};
+\node[left] at (-.1,.57) {\(0\)};
+\node[left] at (-.1,1.87) {\(1\)};
+\foreach \x in {2.6,6.32}
+ \draw[requestarr] (\x,2.72)--(\x,2.03);
+\node at (6,-.62) {arrivals hitting the queried region};
+\end{tikzpicture}
+\caption{A possible history of the indicator of \(B_n^*\). Two arrivals leave the process in the event. They are counted in~\eqref{eq:arrival} even if the intervening gap is very short. The first arrival does not change the indicator.}\label{fig:arrival}
+\end{figure}
+
+\subsection{The cost of changing projections}
+
+\leavevmode\phantomsection\label{n:cost}%
+For a lattice site \(x\) define
+\[
+ V_x=\sup_{s\in I}X_s(x,P_a x),\qquad
+ M_x=\#\{s\in(a,b]: P_s x\ne P_{s-} x\},\qquad
+ U_x=2V_xM_x ,
+\]
+where the minus sign in \(P_{s-}\) means the left limit.
+The site \(P_a x\) remains occupied, so \(V_x\) bounds the distance
+back to this particular site from every subsequent projection.
+These stationary random variables have moments of every order.
+
+Indeed, when estimating \(\PP(V_x>n)\), exclude
+\(\{|P_a x-x|_1>n^{1/4}\}\) by~\eqref{eq:vacancy} and take the
+union bound in~\eqref{eq:alltail} over the remaining polynomially
+many displacements. For \(M_x\), exclude
+\(\{|P_a x-x|>n^{1/(2d)}\}\). Otherwise every change must come
+from a trajectory arriving by level \(b\) in the deterministic ball
+\(B(x,n^{1/(2d)})\). Their count is Poisson with mean at most
+\(C\sqrt n\), so its probability of exceeding \(n\) decays faster
+than every power of \(n^{-1}\). The two arguments avoid conditioning
+on the random projection radius. The claim for \(U_x\) follows by
+H\"older's inequality.
+
+The detour behind this estimate is drawn in Figure~\ref{fig:anchor}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.98cm,y=0.98cm]
+\node[peg,label=below:\(x\)] (x) at (0,0) {};
+\node[fullnode,label=below:\(P_s x\)] (s) at (2,-.6) {};
+\node[fullnode,label=above:\(P_t x\)] (t) at (1,.72) {};
+\node[fullnode,label=right:\(P_a x\)] (a) at (9,0) {};
+\draw[activepath] (s)--(3,-.6)--(3,-1.3)--(6.8,-1.3)--(6.8,0)--(a);
+\draw[miss] (t)--(2.7,.72)--(2.7,1.6)--(7.9,1.6)--(7.9,0)--(a);
+\node[above] at (5.4,1.64) {at \(t\), length \(\le V_x\)};
+\node[below] at (5,-1.34) {already at \(s\), length \(\le V_x\)};
+\draw[dotted] (x)--(t) (x)--(s);
+\end{tikzpicture}
+\caption{At level \(t\) the old route to \(P_a x\) still exists. The two routes through this common vertex bound the cost of a projection change by \(2V_x\). The dotted lines mark the projections and do not represent graph edges.}\label{fig:anchor}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:fixcost}%
+Take a partition step from \(s\) to \(t>s\). At level \(t\), one can
+join \(P_s x\) to \(P_t x\) via \(P_a x\) at cost at most \(2V_x\),
+since the part from \(P_s x\) to \(P_a x\) already existed at \(s\).
+If the projections agree, the cost is zero. Use these corrections at
+both ends of an old shortest path. Every nonzero correction at \(x\)
+requires a change in the corresponding half-open interval \((s,t]\).
+Hence, simultaneously for all subintervals,
+\begin{equation}\label{eq:upbox}
+ \pos_{[u,v]} X_\bullet(x,y)\le U_x+U_y .
+\end{equation}
+The suprema and counts are measurable by the finite jump property.
+\leavevmode\phantomsection\label{n:maxu}%
+For every \(r\ge p\ge1\),
+\[
+ \left\|\max_{x\in Q_n}(V_x+U_x)\right\|_p
+ \le (2n+1)^{d/r}\|V_0+U_0\|_r .
+\]
+Use \(r>\max(p,d+1)\), and for almost sure convergence apply
+Markov's inequality with exponent \(r\) and Borel--Cantelli. Thus
+\begin{equation}\label{eq:maxbox}
+ \frac1n\max_{x\in Q_n}(V_x+U_x)\to0 .
+\end{equation}
+
+\subsection{Moving the origin at one fixed level}
+
+Fix \(s\in I\). We give the details of the spatial argument since
+the almost sure assertion in~\eqref{eq:shape} alone does not allow a
+starting point that varies with \(n\).
+
+\leavevmode\phantomsection\label{n:energy}%
+Let \(r>d\) and set
+\[
+ H_n=\left(n^{-d}\sum_{v\in Q_{10dn}}
+        \sum_{i=1}^d X_s(v,v+e_i)^r\right)^{1/r},
+\]
+where \(e_i\) are the coordinate unit vectors. By stationarity and
+\eqref{eq:tail}, \(\sup_n\EE H_n^r<\infty\).
+Also \(\limsup_n H_n<\infty\) almost surely by convergence of
+cube averages.
+
+\leavevmode\phantomsection\label{n:cube}%
+The cube averages here are averages of square-integrable
+functions. For completeness, each coordinate shift has a positive
+centered maximal operator bounded on \(L^2\). To see this, first
+truncate the radii at an integer \(N\). On an orbit segment indexed
+by \([-j,j]\), cover the sites where the maximal average of
+\(|g|\) exceeds \(\lambda>0\) by witnessing intervals. Choose
+disjoint intervals in order of decreasing length, skipping those
+intersecting earlier choices. Their triples cover all the selected
+sites. Their summed lengths are at most \(\lambda^{-1}\) times the
+sum of \(|g|\) on \([-j-N,j+N]\). Take expectations, divide by
+\(2j+1\) and let first \(j\), then \(N\), tend to infinity. Thus
+the probability that the maximal average exceeds \(\lambda\) is at
+most \(3\EE|g|/\lambda\). Apply this inequality at \(\lambda/2\)
+to \(g\one_{\{|g|>\lambda/2\}}\), since the rest has averages at
+most \(\lambda/2\). Integrating the resulting tail bound against
+\(2\lambda\,\dd\lambda\) gives a second moment at most \(24\EE|g|^2\).
+\leavevmode\phantomsection\label{n:compose}%
+Composing the \(d\) operators bounds
+the supremum of absolute cube averages. These averages converge on
+jointly invariant functions and on bounded coordinate differences
+\(g-g\circ T_i\), where \(T_i\) is the shift by \(e_i\). In the
+second case the sum telescopes. Their linear span is dense in
+\(L^2\), since a function orthogonal to all the differences is
+invariant under every shift. The maximal bound gives almost
+sure convergence by approximation, with limit the conditional
+expectation given the joint invariant sigma-algebra. No separate
+ergodicity assertion for the marked process is needed.
+
+\leavevmode\phantomsection\label{n:osc}%
+We first show that for \(x,y\in Q_{2n}\),
+\begin{equation}\label{eq:osc}
+ \frac{X_s(x,y)}n\le C_{r,d} H_n
+             \left(\frac{|x-y|_\infty}{n}\right)^{1-d/r}.
+\end{equation}
+\leavevmode\phantomsection\label{n:edgemean}%
+For \(g(v)=X_s(x,v)\), write \(|\nabla_e g|\) for the absolute
+difference across an edge \(e\) of the lattice. It is bounded by the
+projected distance across that edge. In a translate \(Q\) of
+\(Q_l\), \(l\ge1\), let \(g_Q\) denote the arithmetic mean of \(g\).
+Then
+\[
+ \frac1{\#Q}\sum_{v\in Q}|g(v)-g_Q|
+ \le C_d l^{1-d}\sum_{e\subseteq Q}|\nabla_e g|
+ \le C_{r,d} l^{1-d/r}
+            \left(\sum_{e\subseteq Q}|\nabla_e g|^r\right)^{1/r}.
+\]
+For the first inequality average over ordered pairs, connecting them
+by lattice paths that change coordinates in a fixed order.
+An edge in direction \(i\) fixes the target coordinates before
+\(i\) and the source coordinates after \(i\). It is used by at
+most \((2l+1)^{d+1}\) pairs. The second inequality is H\"older's.
+
+For \(x\ne y\) telescope means around \(x\) and around \(y\),
+starting at a singleton and using dyadic radii up to the first
+radius at least \(|x-y|_\infty\). Compare both largest cubes with
+the cube of twice this radius about \(x\). The ratios of volumes
+in each comparison are bounded, so the preceding mean deviation
+bounds each difference up to a constant. All cubes lie in
+\(Q_{10dn}\). Sum the geometric series of powers \(l^{1-d/r}\)
+and use \(g(x)=0\) to get~\eqref{eq:osc}.
+
+
+\leavevmode\phantomsection\label{n:good}%
+Fix an integer \(L\ge4\). Call an origin \(w\) good at index
+\(m\) if for every integer \(k\ge m\) and \(v\in Q_{2L}\),
+\[
+ |X_s(w,w+kv)-k\rho_s(v)|\le k .
+\]
+For each origin the indicator of being bad decreases to zero as
+\(m\to\infty\), by~\eqref{eq:shape} and finiteness of the direction
+list. For each \(m\) the bad proportion in \(Q_{2n}\) converges
+almost surely to the conditional expectation of this indicator at
+zero given the invariant sigma-algebra. These limits decrease to zero
+almost surely. On that event choose \(m\) so that the limiting bad
+proportion is less than \((10L)^{-d}\). For all sufficiently large
+\(n\) every \(x\in Q_n\) is within \(n/L\) in maximum norm of some
+good \(w\). Otherwise the entire cube of radius \(\lfloor n/L\rfloor\)
+about \(x\) is bad, a proportion tending to \((2L)^{-d}\) of
+\(Q_{2n}\) along a subsequence.
+
+In the example of Figure~\ref{fig:origins}, translating a pair suffices to start at a good origin.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.99cm,y=0.99cm]
+\draw[miss] (0,0) rectangle (2,2);
+\draw[miss] (8,2) rectangle (10,4);
+\node[peg,label=below left:\(x\)] (x) at (1,1) {};
+\node[fullnode,label=above left:\(w\)] (w) at ({1+1/3},{1+1/3}) {};
+\node[peg,label=below:\(y\)] (y) at (9,3) {};
+\node[fullnode] (z) at ({9+1/3},{3+1/3}) {};
+\draw[gridedge] (z)--(10.26,4.35) node[right] {\(w+kv\)};
+\draw[requestarr] (w)--(z) node[midway,above,sloped] {controlled direction};
+\draw[gridedge] (x)--(y);
+\draw[gridedge] (x)--(w) (z)--(y);
+\draw[gridedge] (0,-.33)--(2,-.33) node[midway,below] {\(2n/L\)};
+\node[below] at (5.2,1.1) {\(k=\lfloor n/L\rfloor\)};
+\end{tikzpicture}
+\caption{The origin can move. Here \(n=12\), \(L=4\), and \(y-x=kv\) with \(k=3\) and \(v=(8,2)\), in units where one drawing unit is three lattice spacings. In general the rounded displacement introduces a second error at the far end.}\label{fig:origins}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:round}%
+For \(x,y\in Q_n\) set \(k=\lfloor n/L\rfloor\) and round
+\(L(y-x)/n\) one coordinate at a time to a nearest integer vector \(v\).
+Then \(v\in Q_{2L}\) and
+\[
+ |y-w-kv|_\infty\le 2n/L+2L .
+\]
+Both \(w\) and \(w+kv\) belong to \(Q_{2n}\) for large \(n\).
+Use goodness for \(X_s(w,w+kv)\), inequality~\eqref{eq:osc}
+for each end correction, and the triangle inequality for \(\rho_s\).
+\leavevmode\phantomsection\label{n:roundbound}For fixed \(L\) and sufficiently large \(n\) the resulting bound is
+\[
+ \frac1n\max_{x,y\in Q_n}|X_s(x,y)-\rho_s(y-x)|
+       \le C_{r,d,s}(1+H_n)L^{-(1-d/r)} .
+\]
+Take the upper limit in \(n\), then let \(L\) tend to infinity.
+Only countably many almost sure statements have been used.
+Taking \(r>\max(p,d)\), \eqref{eq:osc} and the bound on
+\(\EE H_n^r\) give uniform integrability of the \(p\)-th powers
+on the left, proving \(L^p\) convergence at this level.
+
+\subsection{Bracketing by fixed occupied sites}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:box}]
+\leavevmode\phantomsection\label{n:bracket}%
+Define \(Y_s(x,y)=\dist_{G_s}(P_a x,P_a y)\). This function is
+nonincreasing in \(s\) and
+\[
+ |Y_s(x,y)-X_s(x,y)|\le V_x+V_y .
+\]
+Choose a countable dense subset of \(I\) containing both endpoints.
+At each of these levels the fixed-level result just proved holds on
+a common event of probability one.
+
+Between successive levels, the anchored distance stays between two known values (Figure~\ref{fig:bracket}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=1.03cm]
+\draw[requestarr] (.2,0)--(11.95,0) node[right] {level};
+\foreach \x/\lab in {1/a,3.1/{s_i},6/s,8.5/{s_{i+1}},11/b}
+ \draw[gridedge] (\x,0)--(\x,-.09) node[below] {\(\lab\)};
+\foreach \x in {3.1,8.5} \draw[densely dotted] (\x,0)--(\x,3.95);
+\draw[miss] (3.1,3.15)--(8.5,3.15) (3.1,1.25)--(8.5,1.25);
+\draw[activepath] (1,3.9)--(2.35,3.9)--(2.35,3.15)--(4,3.15)--(4,2.37)--(7.3,2.37)--(7.3,1.25)--(9.7,1.25)--(9.7,.77)--(11,.77);
+\foreach \x/\y in {3.1/3.15,8.5/1.25,6/2.37} \node[fullnode] at (\x,\y) {};
+\draw[gridedge] (6,1.25)--(6,3.15);
+\node[above] at (5.8,3.15) {\(Y_{s_i}(x,y)\)};
+\node[below] at (5.8,1.25) {\(Y_{s_{i+1}}(x,y)\)};
+\node[right] at (6.1,2.7) {\(Y_s\)};
+\end{tikzpicture}
+\caption{With the projections fixed at level \(a\), the distance can only fall. The two dashed levels bound the anchored distance throughout a mesh interval. The cost of returning to the moving projections is at most \(V_x+V_y\).}\label{fig:bracket}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:meshgap}%
+For a finite mesh in the chosen set with endpoints
+\(a,b\), write \(\delta\) for its largest gap. Bracket \(Y_s(x,y)\)
+between its values at the two surrounding mesh points.
+By~\eqref{eq:lip} the variation of \(\rho_s(y-x)\) across this gap
+is bounded by \(Cn\delta\) uniformly for \(x,y\in Q_n\).
+Consequently the left side of~\eqref{eq:box} is bounded by the
+corresponding maximum on the mesh, plus \(C\delta\) and
+\(4\max_{x\in Q_n}V_x/n\). First let \(n\) tend to infinity for a
+fixed mesh, using~\eqref{eq:maxbox}, and then let \(\delta\) tend
+to zero. The same bounds work in \(L^p\).
+
+Finally, the negative variation equals the positive variation plus
+\(X_u(x,y)-X_v(x,y)\). For the total variation the coefficient of
+the positive part is two. Equations~\eqref{eq:upbox}, \eqref{eq:maxbox}
+and~\eqref{eq:box} prove~\eqref{eq:boxvariation}. Since \(\rho_s(y-x)\)
+is continuous in \(s\), every absolute jump is bounded by twice the
+uniform error before normalization in~\eqref{eq:box}.
+\end{proof}
+\section{Estimating a change in the mean}\label{sec:sensitivity}
+
+The distinction between keeping and redrawing a trajectory matters
+even for a short path. Here is a consequence of the local estimates
+for a fixed displacement. It gives a way to compare three experiments
+without simulating the entire interlacement process.
+
+\leavevmode\phantomsection\label{n:estim}%
+Write \(m(s)=\EE X_s\) and take \(s,s+h\in I\) with \(h>0\).
+Let \(X'_{s+h}\) have the law of \(X_{s+h}\) independently of
+\(\eta_s\). Define
+\[
+ D_h^{\rm ind}=\frac{X'_{s+h}-X_s}{h},\qquad
+ D_h^{\rm pair}=\frac{X_{s+h}-X_s}{h},\qquad
+ D_h^{\rm cond}=\EE[D_h^{\rm pair}\mid\eta_s].
+\]
+All three have mean \((m(s+h)-m(s))/h\).
+In the second experiment the graph grows by the independent arrivals
+in \((s,s+h]\). In the third one integrates out these arrivals.
+\leavevmode\phantomsection\label{n:genop}%
+For a configuration \(\eta\) set
+\[
+  \mathcal L F(\eta)=\int D_wF(\eta)\,\nu(\dd w),\qquad
+  J(s)=\int\EE[(D_wX(\eta_s))^2]\,\nu(\dd w).
+\]
+The first integral is a random variable when \(\eta=\eta_s\).
+
+\begin{proposition}\label{pr:variance}
+The integrals defining \(\mathcal L X(\eta_s)\) and \(J(s)\)
+are absolutely convergent almost surely and finite, respectively.
+\leavevmode\phantomsection\label{n:varop}%
+Write \(\Var\) for variance. Uniformly for \(s,s+h\in I\) as \(h\downarrow0\),
+\begin{align}
+ h^2\Var(D_h^{\rm ind})&=2\Var(X_s)+O(h),\label{eq:indep}\\
+ h\Var(D_h^{\rm pair})&=J(s)+O(h),\label{eq:coupled}\\
+ \|D_h^{\rm cond}-\mathcal L X(\eta_s)\|_2&=O(h).
+                                      \label{eq:conditioned}
+\end{align}
+In particular the conditional experiment has bounded variance.
+\end{proposition}
+
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:generator}%
+For \(F=X\) and \(F=X^2\) let \(F_l\) denote the corresponding
+function of \(X^{[l]}\). All fixed finite \(L^p\) norms of
+\(F_l-F\) decay faster than every power of \(l^{-1}\), uniformly
+on \(I\). This follows from the cutoff error event and
+\eqref{eq:tail} by H\"older's inequality. For \(G=F_{2l}-F_l\)
+and \(k=1,2\), the estimate
+\begin{equation}\label{eq:L2mecke}
+ \int\|D_{w_1}\cdots D_{w_k}G(\eta_s)\|_2\,
+      \nu^k(\dd\mathbf w)
+ \le C_{k,I}(1+M_{2l})^k \|G(\eta_s)\|_4
+\end{equation}
+follows by Cauchy--Schwarz on \(\mathcal K_{2l}^k\).
+Indeed the square of the difference is bounded by \(2^k\) times
+the sum of squares of its terms. Apply the Mecke estimate in
+\eqref{eq:mecke} to these terms with \(|G|^2\) in place of \(|G|\),
+and account for the factor \(M_{2l}^{k/2}\) outside the square root.
+The same calculation before this last Cauchy--Schwarz step bounds the
+integral of the squared difference by
+\(C_{k,I}(1+M_{2l})^k\|G(\eta_s)\|_4^2\).
+Sum over dyadic \(l\), using the identification after insertions
+in the proof of Theorem~\ref{th:response}. This gives convergence
+in \(L^2\) of the integrated differences and in the joint
+\leavevmode\phantomsection\label{n:jointsquare}\(L^2\) space of configurations and inserted trajectories.
+In particular \(\mathcal L F(\eta_s)\) has a bounded second moment
+and \(J(s)\) is finite.
+
+\leavevmode\phantomsection\label{n:fresh}%
+For a cutoff and \(t\ge0\) write \(T_t F_l(\eta)\) for its mean
+after adding a fresh process of intensity \(t\nu\) to \(\eta\).
+The finite Poisson series differentiated twice gives
+\[
+ T_h F_l= F_l+h\mathcal L F_l+
+ \int_0^h(h-t)\,T_t\mathcal L^2 F_l\,\dd t ,
+\]
+where \(\mathcal L^2 F_l\) is the integrated double difference.
+By conditional Jensen,
+\(\|T_t\mathcal L^2 F_l(\eta_s)\|_2
+ \le\|\mathcal L^2 F_l(\eta_{s+t})\|_2\), bounded uniformly in
+\(l\) along the dyadic sequence by~\eqref{eq:L2mecke}.
+Thus after passage to the limit
+\[
+ \|T_h F(\eta_s)-F(\eta_s)-h\mathcal L F(\eta_s)\|_2
+ \le C_{I,z} h^2 .
+\]
+This proves~\eqref{eq:conditioned}. It also gives the first-order
+expansions of the first and second moments, proving~\eqref{eq:indep}
+by independence.
+
+For the paired difference expand its square and condition on
+\(\eta_s\). The coefficient of \(h\) in
+\(\EE[(X_{s+h}-X_s)^2]\) is
+\[
+ \EE[\mathcal L(X^2)(\eta_s)-2X_s\mathcal L X(\eta_s)]
+ =\int\EE[(D_w X(\eta_s))^2]\,\nu(\dd w).
+\]
+The remainder is \(O(h^2)\) by the same \(L^2\) estimate and
+Cauchy--Schwarz. The squared mean increment is \(O(h^2)\)
+as well, proving~\eqref{eq:coupled}.
+\end{proof}
+
+
+\subsection{A worked example with eight optional paths}\label{sec:example}
+
+\leavevmode\phantomsection\label{n:finite}%
+Consider the rectangle of lattice sites
+\(\{0,\ldots,5\}\times\{0,\ldots,3\}\). The top row is a permanent
+path. There are eight more paths, each arriving independently at
+rate one. Repeated arrivals of a path do nothing. In the list below
+join successive sites by the straight lattice segment between them.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Path & Endpoints and turns in order\\
+\midrule
+1 & \((0,3),(0,0)\)\\
+2 & \((5,3),(5,0)\)\\
+3 & \((1,3),(1,0),(3,0)\)\\
+4 & \((4,3),(4,0),(2,0)\)\\
+5 & \((2,3),(2,1),(0,1),(0,0)\)\\
+6 & \((3,3),(3,1),(5,1),(5,0)\)\\
+7 & \((0,3),(0,2),(5,2),(5,3)\)\\
+8 & \((2,3),(2,0),(0,0)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\leavevmode\phantomsection\label{n:modelx}%
+Let \(X\) now denote projected distance from \((0,0)\) to \((5,0)\),
+using the same tie rule as before. This finite model illustrates the
+effect of moving endpoints. It has no interlacement law.
+
+Figure~\ref{fig:finite} compares three subsets of paths.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.74cm,y=0.74cm]
+\foreach \dx in {0,7,14} {
+ \begin{scope}[shift={(\dx,0)}]
+ \foreach \i in {0,...,5} \foreach \j in {0,...,3}
+   \fill (\i,\j) circle (.026);
+ \draw[gridedge] (0,3)--(5,3);
+ \draw[gridedge] (0,0) circle (.145) (5,0) circle (.145);
+ \end{scope}
+}
+\draw[miss] (0,.2)--(0,2.8) (5,.2)--(5,2.8);
+\draw[activepath] (0,3)--(5,3);
+\foreach \x in {0,...,5} \node[fullnode] at (\x,3) {};
+\node at (2.5,4.05) {Permanent path only};
+\node at (2.5,-.9) {\(X=5\)};
+\begin{scope}[shift={(7,0)}]
+ \draw[activepath] (0,0)--(0,3)--(5,3)--(5,0);
+ \foreach \x in {0,...,5} \node[fullnode] at (\x,3) {};
+ \foreach \y in {0,1,2} \foreach \x in {0,5}
+ \node[fullnode] at (\x,\y) {};
+ \node at (2.5,4.05) {Paths \(1\) and \(2\)};
+ \node at (2.5,-.9) {\(X=11\)};
+\end{scope}
+\begin{scope}[shift={(14,0)}]
+ \foreach \x in {0,1,2,4,5} \draw[gridedge] (\x,0)--(\x,3);
+ \draw[gridedge] (3,1)--(3,3) (0,2)--(5,2) (0,1)--(2,1)
+  (3,1)--(5,1) (0,0)--(4,0);
+ \draw[activepath] (0,0)--(4,0)--(4,1)--(5,1)--(5,0);
+ \foreach \x in {0,...,5}\node[fullnode] at (\x,0) {};
+ \foreach \x in {4,5}\node[fullnode] at (\x,1) {};
+ \node at (2.5,4.05) {All eight paths};
+ \node at (2.5,-.9) {\(X=7\)};
+\end{scope}
+\end{tikzpicture}
+\caption{The circles mark the sites to be projected. Each thick line is a shortest path between the projections. The dashed segments in the first panel indicate projection. In the last panel the missing bottom edge forces at least one excursion up and back down.}\label{fig:finite}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:poly}%
+Let \(q=e^{-s}\), the probability that an optional path is absent.
+With \(D\) the subset of optional paths present and \(X(D)\) the
+resulting distance, write \(X_s\) for this distance at level \(s\).
+We obtain
+\begin{align}
+ \EE X_s &=\sum_{D\subseteq\{1,\ldots,8\}} X(D)
+                 (1-q)^{\#D} q^{8-\#D} \notag\\
+         &=7+6q-7q^2+q^4-7q^5+5q^6-6q^7+6q^8 .
+                                             \label{eq:poly}
+\end{align}
+For example the distance is five with no optional path and seven
+with all of them. At \(s=\log 2\) the mean is \(1043/128\), greater
+than both. \phantomsection\label{n:polyvariation}Write \(X_\bullet\) for the function
+of the level in this example. Over the interval \([\log(4/3),\log 4]\), integration
+of the two add-one rates gives
+\[
+ \EE\pos X_\bullet=\frac{5963863}{1720320},\qquad
+ \EE\negv X_\bullet=\frac{3980203}{1720320}.
+\]
+Their difference \(4723/4096\) is the net change of the mean.
+
+The signs of the changes depend on how many paths have arrived.
+\phantomsection\label{n:arrivalrank}Rank the eight paths by their
+first arrival times. There are \(8!\) equally likely orders,
+independent of the sorted times, by symmetry of their joint
+density. For \(1\le j\le8\), the probability that arrival \(j\)
+falls in our interval is
+\[
+ \frac{1}{4^8}\sum_{i=j}^8 \binom{8}{i}
+                 \bigl(3^i-3^{8-i}\bigr).
+\]
+Indeed, at the upper endpoint at least \(j\) of the paths must
+have appeared. Subtract the probability of the same event at the
+lower endpoint. The two counts are binomial with probabilities
+\(3/4\) and \(1/4\), respectively. Multiply this difference by the
+average positive or negative part of the change at rank \(j\)
+over all orders. Summing over \(j\) gives the two fractions above
+without integrating a polynomial.
+
+For instance, at rank two the 56 ordered choices of the first two
+paths give a sum of 138 for the positive parts and 25 for the
+negative parts. That arrival falls in the interval with probability
+\(751/2048\). Its contribution to the net change is therefore
+\(84\,863/114\,688\), more than half the total. Figure~\ref{fig:ranks}
+shows that the first four ranks have a positive mean change and
+the last four a negative one.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\lab in {0/0,1/{1/4},2/{1/2},3/{3/4},4/1}{
+ \draw[black,line width=.18pt,densely dotted] (0,\y)--(12,\y);
+ \node[left] at (0,\y) {\(\lab\)};
+}
+\draw[gridedge] (0,4.10)--(0,0)--(12,0);
+\foreach \j/\up/\down in {1/0.600586/0.450439,
+2/3.614607/0.654820,
+3/3.644520/1.477074,
+4/2.944754/1.852741,
+5/1.889551/1.938630,
+6/0.963309/1.637626,
+7/0.209542/0.942941,
+8/0.000000/0.300293}{
+ \pgfmathsetmacro{\cx}{1.5*\j-.75}
+ \fill[black] (\cx-.50,0) rectangle (\cx-.04,\up);
+ \filldraw[fill=white,draw=black,line width=.7pt] (\cx+.04,0) rectangle (\cx+.50,\down);
+ \node[below] at (\cx,-.02) {\(\j\)};
+}
+\fill[black] (2.2,4.40) rectangle (2.62,4.68);
+\node[right] at (2.75,4.54) {upward};
+\draw[gridedge] (7.05,4.40) rectangle (7.47,4.68);
+\node[right] at (7.58,4.54) {downward};
+\node at (6,-.78) {arrival rank};
+\end{tikzpicture}
+\caption{Expected contributions to the upward and downward variations
+on \([\log(4/3),\log 4]\), by arrival rank. The outlined bars
+give the magnitudes of the decreases. At rank eight the upward bar
+vanishes. Both projections are then fixed even before the final
+arrival, since at least two optional paths reach each lower corner.}\label{fig:ranks}
+\end{figure}
+
+The excess of the mean over both endpoint values can also be read from Figure~\ref{fig:polynomial}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[requestarr] (0,0)--(12.65,0) node[right] {\(q\)};
+\draw[requestarr] (0,0)--(0,4.56) node[above] {\(\EE X_s\)};
+\foreach \x/\lab in {0/0,3/{1/4},6/{1/2},9/{3/4},12/1}
+ \draw[gridedge] (\x,0)--(\x,-.10) node[below] {\(\lab\)};
+\foreach \j in {5,...,8}
+ \draw[gridedge] (0,1.14*\j-5.7)--(-.10,1.14*\j-5.7) node[left] {\(\j\)};
+\draw[miss] (0,3.58922)--(6,3.58922)--(6,0);
+\draw[activepath] plot coordinates {(0.00,2.28000) (0.12,2.34760) (0.24,2.41361) (0.36,2.47802) (0.48,2.54083) (0.60,2.60205)
+(0.72,2.66168) (0.84,2.71971) (0.96,2.77615) (1.08,2.83099) (1.20,2.88424) (1.32,2.93589)
+(1.44,2.98594) (1.56,3.03439) (1.68,3.08124) (1.80,3.12648) (1.92,3.17010) (2.04,3.21211)
+(2.16,3.25250) (2.28,3.29125) (2.40,3.32837) (2.52,3.36383) (2.64,3.39764) (2.76,3.42978)
+(2.88,3.46023) (3.00,3.48899) (3.12,3.51603) (3.24,3.54135) (3.36,3.56492) (3.48,3.58673)
+(3.60,3.60675) (3.72,3.62496) (3.84,3.64135) (3.96,3.65588) (4.08,3.66852) (4.20,3.67926)
+(4.32,3.68806) (4.44,3.69490) (4.56,3.69974) (4.68,3.70255) (4.80,3.70329) (4.92,3.70194)
+(5.04,3.69845) (5.16,3.69279) (5.28,3.68493) (5.40,3.67482) (5.52,3.66242) (5.64,3.64770)
+(5.76,3.63062) (5.88,3.61114) (6.00,3.58922) (6.12,3.56482) (6.24,3.53790) (6.36,3.50842)
+(6.48,3.47636) (6.60,3.44167) (6.72,3.40432) (6.84,3.36428) (6.96,3.32152) (7.08,3.27603)
+(7.20,3.22777) (7.32,3.17673) (7.44,3.12289) (7.56,3.06625) (7.68,3.00681) (7.80,2.94456)
+(7.92,2.87952) (8.04,2.81171) (8.16,2.74115) (8.28,2.66787) (8.40,2.59192) (8.52,2.51336)
+(8.64,2.43225) (8.76,2.34867) (8.88,2.26271) (9.00,2.17448) (9.12,2.08411) (9.24,1.99172)
+(9.36,1.89749) (9.48,1.80158) (9.60,1.70419) (9.72,1.60554) (9.84,1.50588) (9.96,1.40547)
+(10.08,1.30461) (10.20,1.20361) (10.32,1.10283) (10.44,1.00266) (10.56,0.90350) (10.68,0.80582)
+(10.80,0.71010) (10.92,0.61688) (11.04,0.52672) (11.16,0.44023) (11.28,0.35809) (11.40,0.28101)
+(11.52,0.20974) (11.64,0.14510) (11.76,0.08796) (11.88,0.03926) (12.00,0.00000)};
+\foreach \p in {(0,2.28),(12,0),(6,3.58922)} \node[fullnode] at \p {};
+\node[above right] at (6.06,3.60) {\(1043/128\)};
+\draw[requestarr] (5.4,1.1)--(1.35,1.1) node[midway,below] {increasing level};
+\end{tikzpicture}
+\caption{The finite mean as a function of the absence probability \(q\), evaluated from the polynomial at multiples of \(1/100\). The right endpoint is the initial state. The mean at \(q=1/2\) lies above both endpoint values.}\label{fig:polynomial}
+\end{figure}
+
+The supplementary programs compute shortest paths twice, by breadth
+first search and by a distance matrix algorithm. The second calculation
+independently reconstructs the polynomial from nine rational values.
+\leavevmode\phantomsection\label{n:fingen}%
+The first compares the coefficients of its first five intensity
+derivatives with those obtained by iterating
+\(\mathcal L X(D)=\sum_{i=1}^8[X(D\cup\{i\})-X(D)]\).
+\leavevmode\phantomsection\label{n:indmark}%
+For a separate check of thinning, give each path an independent
+uniform mark on \([0,1]\), using the first-arrival probability as
+the level variable. The three thresholds \(1/4,1/2,3/4\) leave
+four equally likely classes per path. This is a reparametrization
+of the first arrivals by \(1-e^{-s}\). The check of the witness
+bound covers all \(256\binom{24}{2}=70\,656\) middle configurations
+and site pairs. The conditional loss calculation runs over all
+\(4^8\) mark assignments and checks \(318\,573\) triples consisting
+of a lower set, an upper set and a site or edge in the upper graph.
+
+
+\subsection{The variance at small increments}\label{sec:trials}
+
+\leavevmode\phantomsection\label{n:trials}%
+Take \(s=\log 2\) and \(h=h_j=-\log(1-2^{-j})\) for
+\(j=2,\ldots,11\). Every initial subset has probability \(1/256\).
+For the increment, include each of the eight paths independently
+with probability \(2^{-j}\) and take the union with the initial
+subset. This rule permits a redundant arrival of a path already
+present. To compute the conditional experiment one averages over
+the \(256\) possible increment sets for each initial set. The fourth
+estimator, \(\mathcal L X(D)\), targets the derivative directly.
+The exact values at this level are
+\[
+ \begin{aligned}
+ m'(s)&=65/64, & \Var(X_s)&=101655/16384,\\
+ J(s)&=2893/128, & \Var(\mathcal L X(\eta_s))&=203359/4096.
+ \end{aligned}
+\]
+Here the configuration argument in the last expression can be
+replaced by the set of paths present.
+
+Figure~\ref{fig:variance} compares the exact variances across all ten increments.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.93cm,y=0.93cm]
+\draw[requestarr] (0,0)--(0,5.0) node[above] {\(\log_{10}(\text{variance})\)};
+\draw[requestarr] (0,0)--(9.83,0) node[below right] {\(j\)};
+\foreach \i in {2,...,11}
+ \draw[gridedge] (\i-1.6,0)--(\i-1.6,-.10) node[below] {\(\i\)};
+\foreach \i in {2,...,8}
+ \draw[gridedge] (0,.65*\i-.65)--(-.10,.65*\i-.65) node[left] {\(\i\)};
+\node[left] at (-.05,0) {\(1\)};
+\draw[activepath] plot coordinates {(0.4,0.7172) (1.4,1.1743) (2.4,1.5966) (3.4,2.0029) (4.4,2.4017) (5.4,2.7967) (6.4,3.1898) (7.4,3.5821) (8.4,3.9739) (9.4,4.3654)};
+\draw[activepath] (9.4,4.3654)--(10.65,4.36);
+\node[right] at (10.68,4.36) {independent};
+\draw[miss] plot coordinates {(0.4,0.4552) (1.4,0.7353) (2.4,0.9721) (3.4,1.1882) (4.4,1.3941) (5.4,1.5948) (6.4,1.7930) (7.4,1.9899) (8.4,2.1863) (9.4,2.3822)};
+\draw[miss] (9.4,2.3822)--(10.65,2.38);
+\node[right] at (10.68,2.38) {paired};
+\draw[draw=black,line width=.9pt,densely dotted] plot coordinates {(0.4,0.4523) (1.4,0.4523) (2.4,0.4523) (3.4,0.4523) (4.4,0.4523) (5.4,0.4523) (6.4,0.4523) (7.4,0.4523) (8.4,0.4523) (9.4,0.4523)};
+\draw[draw=black,line width=.9pt,densely dotted] (9.4,0.4523)--(10.65,1.24);
+\node[right] at (10.68,1.24) {generator};
+\draw[gridedge] plot coordinates {(0.4,0.2018) (1.4,0.3249) (2.4,0.3879) (3.4,0.4199) (4.4,0.4360) (5.4,0.4442) (6.4,0.4483) (7.4,0.4503) (8.4,0.4513) (9.4,0.4518)};
+
+\draw[gridedge] (9.4,0.4518)--(10.65,0.35);
+\node[right] at (10.68,0.35) {conditional};
+\end{tikzpicture}
+\caption{Exact single-trial variances for the ten increments. The vertical axis is logarithmic. The paired experiment uses the same initial subset twice. The conditional variance approaches that of the generator, so these curves nearly coincide on the right.}\label{fig:variance}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:sample}%
+The simulation used \(65\,536\) trials at each increment with
+Python's \texttt{random.Random} seeded by \(27665717+j\).
+Within a trial the experiments share the initial subset and the
+two sampled differences share the increment. The independent
+experiment uses a second independent initial subset for its upper
+endpoint. The standard errors in Table~\ref{tab:variance} come
+from enumeration of the individual variances divided by the
+sample size, followed by a square root. No independence between
+the columns is assumed.
+
+\begin{table}[htbp]
+\centering
+\caption{At \(j=11\) the step is about \(0.0004884\). The independent
+difference has a standard error about \(28\) times the
+derivative. The file \texttt{sensitivity.csv} gives the estimates
+before rounding.}
+\label{tab:variance}
+\begin{tabular}{lrrr}
+\toprule
+Experiment & Exact mean & Sample mean & Standard error\\
+\midrule
+Independent & 1.01405 & 29.43031 & 28.16986\\
+Paired      & 1.01405 & 0.65609  & 0.83994\\
+Conditional & 1.01405 & 1.01998  & 0.02750\\
+Generator   & 1.01563 & 1.02158  & 0.02752\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:estimates} places the forty sampling errors on a common scale.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[requestarr] (0,0)--(0,4.9) node[above] {standard errors};
+\foreach \k in {-3,...,3}
+ \draw[gridedge] (0,.77*\k+2.31)--(-.11,.77*\k+2.31) node[left] {\(\k\)};
+\draw[gridedge] (0,2.31)--(12,2.31);
+\draw[miss] (0,3.85)--(12,3.85) (0,.77)--(12,.77);
+\foreach \j in {2,...,11}
+ \draw[gridedge] (1.2*\j-1.8,0)--(1.2*\j-1.8,-.08) node[below] {\(\j\)};
+\draw[requestarr] (0,0)--(12.3,0) node[right] {\(j\)};
+\foreach \x/\y in {0.225/2.0334,1.425/2.7610,2.625/2.4945,3.825/3.5466,5.025/2.5643,6.225/1.8904,7.425/2.5799,8.625/2.2157,9.825/4.3276,11.025/3.0867,0.35/5.82} {\fill (\x,\y) circle (.073);}
+\node[right] at (0.44,5.82) {independent};
+\foreach \x/\y in {0.475/1.3002,1.675/2.5343,2.875/2.2116,4.075/3.6268,5.275/2.5264,6.475/2.3161,7.675/2.6319,8.875/2.4487,10.075/2.3540,11.275/1.9818,3.35/5.82} {\draw[gridedge,fill=white] (\x,\y) circle (.083);}
+\node[right] at (3.44,5.82) {paired};
+\foreach \x/\y in {0.725/2.5970,1.925/3.1152,3.125/1.9857,4.325/3.3103,5.525/1.8224,6.725/1.7087,7.925/3.3754,9.125/2.9908,10.325/4.2734,11.525/2.4760,6.35/5.82} {\fill (\x-.073,\y-.073) rectangle (\x+.073,\y+.073);}
+\node[right] at (6.44,5.82) {conditional};
+\foreach \x/\y in {0.975/2.5017,2.175/3.1044,3.375/2.0103,4.575/3.3221,5.775/1.8153,6.975/1.6996,8.175/3.3780,9.375/2.9904,10.575/4.2732,11.775/2.4765,9.35/5.82} {\draw[gridedge,fill=white] (\x-.08,\y-.08) rectangle (\x+.08,\y+.08);}
+\node[right] at (9.44,5.82) {generator};
+\end{tikzpicture}
+\caption{Signed errors in the forty estimates, each divided by the standard error from its exact variance. Within each group the methods appear in legend order. The dashed lines mark two standard errors in each direction. The four estimates at a given \(j\) are dependent.}\label{fig:estimates}
+\end{figure}
+
+For all forty estimates the absolute difference from the appropriate
+exact mean was below \(2.63\) standard errors. The main observation
+is visible already in the enumerated variances. Sharing the lower
+graph removes one inverse power of the increment. Integrating over
+the new arrivals removes the other in this example. The finite
+calculation gives a check on the estimators and their implementations.
+It provides no numerical estimate of the interlacement norm.
+
+\section{What remains open}\label{sec:questions}
+
+The comparison in Theorem~\ref{th:lip} holds in dimension five and
+above. The argument needs control of the cost of repairs along a
+path chosen in the upper graph. In dimension four, the estimates
+for that step would have to be replaced. Even in the dimensions
+covered here we do not know whether one may take \(\varepsilon=0\)
+in~\eqref{eq:dilute}. The average in~\eqref{eq:power} alone cannot
+give such a pointwise bound.
+
+For fixed separation the mean distance is smooth. After rescaling,
+we control the derivative by integrating against a test function.
+It remains to determine whether the norm in a fixed direction has
+a derivative at every positive intensity and, if so, whether the
+finite-distance derivatives converge there.
+
+\clearpage
+\listoffigures
+
+\section*{Code and data availability}
+The repository for this paper, its programs, the exact enumeration
+and the results of the sampling experiment is
+\url{https://github.com/yspennstate/interlacement-chemical-distance}.
+The programs require no external data. The two exact calculations
+can be compared coefficient by coefficient. The methodology for
+the Math Brain system used in this project is described at
+\url{https://github.com/yspennstate/math-brain-public}.
+The \href{https://yspennstate.github.io/math-brain/}{Math Brain atlas}
+offers illustrated examples and guides to related work.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research
+Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711). It was also supported
+by the Simons Foundation as part of the Collaboration on the Mathematical
+and Scientific Foundations of Deep Learning, by Heights Labs, by
+Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19
+and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership.
+Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has
+a management role at Convex Nexus Capital. These entities are included
+in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author directed this study of the use of generative AI in
+mathematics. AI agents developed the arguments and wrote the paper.
+Model versions and settings are only partly recorded.
+
+An OpenAI Codex agent proposed a proof of right continuity in one coordinate
+direction in dimension five. A second checked the argument and
+identified a missing verification of the simultaneous weighted
+distance estimate. For the present paper, Codex checked the graph
+and projection conventions and the hypotheses of the repair and
+carrier estimates in the cited sources. It developed the two
+successive thinnings, the comparison in all directions, the variation
+bounds, differentiation of the finite mean and the simultaneous
+shape theorem.
+
+OpenAI Codex drew the figures, prepared the notation table and wrote and
+ran the Python programs. They enumerate the subsets of optional paths,
+compute distances in two ways and check the coefficients of the mean
+and its derivatives. Summing over arrival orders checks the two
+variation integrals. The sampling experiment compares estimates
+with exact values. No proof assistant was used.
+
+Three more AI sessions reviewed the mathematics. An Anthropic Claude
+agent checked the conditioning and estimates in Sections~2--5,
+the layout, references and disclosures. One OpenAI Codex agent
+reviewed the paper, checked the cited estimates and recomputed
+the forty sampling results. Another independently checked
+Sections~6 and~7 assuming the earlier lemmas.
+
+The finite checks cannot justify path selection in the infinite
+graph or an exchange of limits. Those steps rest on the proofs
+in the text. The author is responsible for the research direction,
+the decision to circulate this paper, its claims and any errors.
+
+\paragraph{Acknowledgments.}
+The question and the estimates that control long detours and
+changes of carrier are due to Hern\'andez-Torres, Li, Procaccia and
+Shiraishi~\cite{HLPS}. The low-intensity power law used in
+Section~\ref{sec:small} is due to Hern\'andez-Torres, Procaccia and
+Rosenthal~\cite{HTPR}. The new step in this paper is to condition
+twice so that a small probability of loss survives the detour estimate.
+This gives the intensity comparison and the variation estimates.
+The Claude and Codex agents were connected to Math Brain~\cite{MB,MBpaper}
+through the Brain Framework~\cite{BF}. They used it to retrieve research
+notes and record checks on the arguments.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{CP}
+J.~\v Cern\'y and S.~Popov,
+\emph{On the internal distance in the interlacement set},
+2012. \href{https://arxiv.org/abs/1111.3979v2}{arXiv:1111.3979v2}.
+
+\bibitem{HLPS}
+S.~Hern\'andez-Torres, X.~Li, E.~B.~Procaccia and D.~Shiraishi,
+\emph{Rotational invariance of chemical distance in low-intensity
+random interlacements}, 2026.
+\href{https://arxiv.org/abs/2612.01051v1}{arXiv:2612.01051v1}.
+
+\bibitem{HTPR}
+S.~Hern\'andez-Torres, E.~B.~Procaccia and R.~Rosenthal,
+\emph{The chemical distance in random interlacements in the
+low-intensity regime}, 2022.
+\href{https://arxiv.org/abs/2112.13390v2}{arXiv:2112.13390v2}.
+
+\bibitem{LP}
+G.~Last and M.~Penrose,
+\href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{\emph{Lectures
+on the Poisson Process}}, 2017 manuscript.
+
+\bibitem{Szn}
+A.-S.~Sznitman,
+\emph{Vacant set of random interlacements and percolation},
+2009. \href{https://arxiv.org/abs/0704.2560v3}{arXiv:0704.2560v3}.
+
+\bibitem{MB} Y.~Shmalo, \emph{Math Brain}, methodology, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MBpaper} Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+2026. \href{https://doi.org/10.5281/zenodo.24150837}{Report \texttt{math-brain-2026-10-24}}.
+\href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837}.
+
+\bibitem{BF} Y.~Shmalo,
+\emph{Brain Framework}, methodology, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+
+\section*{Table of notation}\label{notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.513\linewidth}>{\centering\arraybackslash}p{0.09\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+Symbol or term & Meaning & Section & Definition \\
+\midrule
+\endfirsthead
+\toprule
+Symbol or term & Meaning & Section & Definition \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\(d\) & Lattice dimension, at least five. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:model]{p.~\pageref*{n:model}} \\
+\(\Z,\Z^d\) & The integers and their \(d\)-dimensional lattice. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:model]{p.~\pageref*{n:model}} \\
+\(s\) & Positive intensity, also the cutoff on trajectory labels. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:model]{p.~\pageref*{n:model}} \\
+\(G_s\) & The graph whose edges have actually been traversed by level \(s\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:model]{p.~\pageref*{n:model}} \\
+Common coupling & Increase the cutoff in a single labeled collection of trajectories. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:model]{p.~\pageref*{n:model}} \\
+\(x,y\) & Lattice sites, or vectors when used as arguments of the limiting norm. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:metric]{p.~\pageref*{n:metric}} \\
+\(P_s x\) & Nearest vertex in \(G_s\) to \(x\), with lexicographic choice among ties. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:metric]{p.~\pageref*{n:metric}} \\
+\(|\cdot|\) & Euclidean length of a vector or absolute value of a scalar. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:metric]{p.~\pageref*{n:metric}} \\
+\(|\cdot|_1,|\cdot|_\infty\) & Sum and maximum, respectively, of the absolute coordinates. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:metric]{p.~\pageref*{n:metric}} \\
+\(\dist_{G_s}\) & Graph distance measured by the number of edges. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:metric]{p.~\pageref*{n:metric}} \\
+\(X_s(x,y)\) & Distance in \(G_s\) between the projections of \(x\) and \(y\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:metric]{p.~\pageref*{n:metric}} \\
+\(z,X_s\) & A fixed displacement and the abbreviation \(X_s(0,z)\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:metric]{p.~\pageref*{n:metric}} \\
+\(\R,\R^d\) & The real line and real coordinate space. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:norm]{p.~\pageref*{n:norm}} \\
+\(n\) & Integer dilation in the shape limit. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:norm]{p.~\pageref*{n:norm}} \\
+\(\rho_s\) & Limiting chemical distance norm at intensity \(s\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:norm]{p.~\pageref*{n:norm}} \\
+\(I,a,b\) & Compact intensity interval \([a,b]\) and its positive endpoints. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:levels]{p.~\pageref*{n:levels}} \\
+\(u,v,h\) & Lower and upper levels and their difference \(v-u\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:levels]{p.~\pageref*{n:levels}} \\
+\(\PP,\EE\) & Probability and expectation, including the trajectory coupling. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:levels]{p.~\pageref*{n:levels}} \\
+\(C\) & Positive bound, allowed to change and usually depending on \(d,I\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:levels]{p.~\pageref*{n:levels}} \\
+\(\varepsilon,C_\varepsilon,v_0\) & Exponent allowance, corresponding constant and upper cutoff in the dilute bound. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:dilute]{p.~\pageref*{n:dilute}} \\
+\(\log\) & Natural logarithm. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:natural]{p.~\pageref*{n:natural}} \\
+\(f,X_\bullet\) & A function of the level and the distance viewed as such a function. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:variation]{p.~\pageref*{n:variation}} \\
+\(s_i,\ell,i\) & Partition points, number of intervals and interval index. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:variation]{p.~\pageref*{n:variation}} \\
+\(r_+\) & Positive part \(\max(r,0)\). & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:variation]{p.~\pageref*{n:variation}} \\
+\(\pairvar,\pos,\negv\) & Separate suprema of sums of upward and downward increments. The paired sign denotes either choice. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:variation]{p.~\pageref*{n:variation}} \\
+\(\totv\) & Total variation, the sum of the two one-sided variations. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:variation]{p.~\pageref*{n:variation}} \\
+\(\nu\) & Intensity measure on doubly infinite walk trajectories up to time shift. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:soup]{p.~\pageref*{n:soup}} \\
+\(w,r\) & One trajectory and its positive label. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:soup]{p.~\pageref*{n:soup}} \\
+\(\dd w,\dd r\) & Integration variables for trajectories and Lebesgue measure on labels. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:soup]{p.~\pageref*{n:soup}} \\
+\(\eta_s\) & Trajectories retained at level \(s\), with their labels forgotten. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:soup]{p.~\pageref*{n:soup}} \\
+Atom & One trajectory occurrence. Different occurrences are distinguished even for identical traces. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:soup]{p.~\pageref*{n:soup}} \\
+\(K,\capacy(K)\) & Finite set and its capacity, the mass of trajectories meeting it. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:soup]{p.~\pageref*{n:soup}} \\
+\(B(x,r)\) & Closed lattice ball of radius \(r\) about \(x\). & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:soup]{p.~\pageref*{n:soup}} \\
+\(R_s(x)\) & Euclidean displacement to the nearest visited vertex. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:vacant]{p.~\pageref*{n:vacant}} \\
+\(c,\exp\) & Positive dimensional constant and the exponential function in the vacancy bound. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:vacant]{p.~\pageref*{n:vacant}} \\
+\(g(x,y)\) & Expected visits to \(y\) from \(x\), counting the starting time. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:green]{p.~\pageref*{n:green}} \\
+\(m,K_m\) & Number of points and a set of that size with small off-diagonal Green function. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:green]{p.~\pageref*{n:green}} \\
+\(e_{K_m}(y)\) & Probability of avoiding \(K_m\) at all positive times from \(y\). & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:green]{p.~\pageref*{n:green}} \\
+\(t\) & Auxiliary intensity below the two levels being compared. & \hyperref[sec:main]{\S\ref*{sec:main}} & \hyperref[n:outline]{p.~\pageref*{n:outline}} \\
+\(\zeta\) & Small exponent enlarging the scale for repairs. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:reserve]{p.~\pageref*{n:reserve}} \\
+\(R\) & Repair radius, the ceiling of \(t^{-1/2-\zeta}\). & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:reserve]{p.~\pageref*{n:reserve}} \\
+\(\lceil\cdot\rceil,\lfloor\cdot\rfloor\) & Rounding up and down to an integer. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:reserve]{p.~\pageref*{n:reserve}} \\
+\(m_R\) & Integer side length of each grid cell. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:reserve]{p.~\pageref*{n:reserve}} \\
+\(Q_i,i\) & Half-open lattice cell centered at \(m_R i\) and its index in \(\Z^d\). & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:reserve]{p.~\pageref*{n:reserve}} \\
+\(A\) & Rooted animal, a finite connected set of cell indices containing zero. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:reserve]{p.~\pageref*{n:reserve}} \\
+\(W_i\) & Largest projected distance at level \(t\) between points of the repair ball for cell \(i\). & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:repair]{p.~\pageref*{n:repair}} \\
+\(\beta,q\) & Desired decay exponent of the remainder and exponent controlling the weights. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:repair]{p.~\pageref*{n:repair}} \\
+\(w_i\) & Nonnegative weight on a cell, bounded by \(t^{-q}\). & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:repair]{p.~\pageref*{n:repair}} \\
+\(|A|\) & Cardinality of a finite set. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:repair]{p.~\pageref*{n:repair}} \\
+\(Z\) & Common nonnegative error for all rooted animals and admissible weights. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:repair]{p.~\pageref*{n:repair}} \\
+\(\pi,x_0,\ldots,x_j\) & Walk and its successive lattice vertices. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:walk]{p.~\pageref*{n:walk}} \\
+\(|\pi|,j\) & Number of steps in the walk. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:walk]{p.~\pageref*{n:walk}} \\
+\(S_t(\pi)\) & Sum of projected distances at level \(t\) over steps of the walk. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:walk]{p.~\pageref*{n:walk}} \\
+\(k\) & Bound on departures from each vertex. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:walkbound]{p.~\pageref*{n:walkbound}} \\
+\(Z_x\) & Error for the translated grid rooted at \(x\), simultaneous over walks. & \hyperref[sec:reserve]{\S\ref*{sec:reserve}} & \hyperref[n:walkbound]{p.~\pageref*{n:walkbound}} \\
+\(\mathcal F_s\) & Information in the unlabeled collection \(\eta_s\). & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:condition]{p.~\pageref*{n:condition}} \\
+\(\mathcal F_{r,s}\) & Information in the two collections at levels \(r<s\), including membership. & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:condition]{p.~\pageref*{n:condition}} \\
+\(\EE[\cdot\mid\mathcal F]\) & Conditional expectation given the information \(\mathcal F\). & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:condition]{p.~\pageref*{n:condition}} \\
+Witness & Chosen trajectory visiting a selected projection before thinning. & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:witnesschoice]{p.~\pageref*{n:witnesschoice}} \\
+\(e\) & A chosen visited site or traversed edge. & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:carrier]{p.~\pageref*{n:carrier}} \\
+\(N_v(e)\) & Number of trajectories that carry \(e\) by level \(v\). & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:carrier]{p.~\pageref*{n:carrier}} \\
+\(F_e\) & Event that \(e\) is missing at level \(u\). & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:carrier]{p.~\pageref*{n:carrier}} \\
+\(\one_E\) & Indicator, equal to one on the event \(E\) and zero otherwise. & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:condition]{p.~\pageref*{n:condition}} \\
+\(\PP(\cdot\mid\mathcal F)\) & Probability conditional on the indicated information. & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:condition]{p.~\pageref*{n:condition}} \\
+\(E\) & Event determined by the two collections at \(u\) and \(v\). & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:kernel]{p.~\pageref*{n:kernel}} \\
+\(\EE[Z_x\mid\mathcal F_s]\) & Conditional mean of the reserve error at \(x\), given the soup at the higher level. & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:simultaneous]{p.~\pageref*{n:simultaneous}} \\
+\(R_a(x),R_t(x)\) & Distances from \(x\) to the graph at the interval minimum and the reserve level. & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:lossvertex]{p.~\pageref*{n:lossvertex}} \\
+\(R_u(x),R_v(x)\) & Projection radii just for the lower and upper intensities in the comparison. & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:lossvertex]{p.~\pageref*{n:lossvertex}} \\
+\(F\) & Loss event for the particular vertex \(P_v x\). & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:lossvertex]{p.~\pageref*{n:lossvertex}} \\
+\(\gamma_v\) & Deterministically chosen shortest path from \(P_v0\) to \(P_v z\). & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:geodesic]{p.~\pageref*{n:geodesic}} \\
+\(X_s(e)\) & Distance between projections of the endpoints of edge \(e\). & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:geodesic]{p.~\pageref*{n:geodesic}} \\
+Coordinate walk & Shortest lattice walk used to reach the initial projection. & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:geodesic]{p.~\pageref*{n:geodesic}} \\
+Dyadic refinements & Repeated bisections of the level interval to capture every jump. & \hyperref[sec:two]{\S\ref*{sec:two}} & \hyperref[n:geodesic]{p.~\pageref*{n:geodesic}} \\
+\(\vartheta,\upsilon\) & Exponent for the upper length scale and reduction for its finer scale. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:scales]{p.~\pageref*{n:scales}} \\
+\(\delta\) & Excess exponent \(1-2\vartheta+\upsilon+2\zeta\), less than \(\varepsilon\). & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:scales]{p.~\pageref*{n:scales}} \\
+\(L,L_f\) & Upper and fine lengths, obtained by rounding powers of \(v^{-1}\) up. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:upperlen]{p.~\pageref*{n:upperlen}} \\
+\(q_0\) & Exponent for controlling exceptional cells. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:exception]{p.~\pageref*{n:exception}} \\
+\(c,c_{q_0}\) & Crossing-length and switch-count constants. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:exception]{p.~\pageref*{n:exception}} \\
+\(\mathcal B\) & Exceptional upper cell indices where a required path estimate may fail. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:exception]{p.~\pageref*{n:exception}} \\
+Carrying excursion & Portion of a trajectory used to assign the steps of an upper path within a cell neighborhood. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:exception]{p.~\pageref*{n:exception}} \\
+\(Z_*\) & Random remainder in the count of exceptional cell indices. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:excursion]{p.~\pageref*{n:excursion}} \\
+\(m\) & Number of edges in a full path segment. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:segment]{p.~\pageref*{n:segment}} \\
+\(K_*\) & Threshold for the number of distinct assigned trajectories on a segment. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:segment]{p.~\pageref*{n:segment}} \\
+\(D,H\) & Length of the upper path and length of the initial coordinate walk. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:segment]{p.~\pageref*{n:segment}} \\
+Good segment & Segment staying in the half ball with at most \(K_*\) assigned trajectories. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:segment]{p.~\pageref*{n:segment}} \\
+\(B_*\) & Total number of edges belonging to segments that are not good. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:bad]{p.~\pageref*{n:bad}} \\
+\(a_i,b_i\) & Vertices at the start and end of repair interval \(i\). & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:intervals]{p.~\pageref*{n:intervals}} \\
+\(C_v\) & Finite bound at fixed \(v\), independent of \(u,z\). & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:cv]{p.~\pageref*{n:cv}} \\
+\(E_i\) & Loss of at least one carrier assigned to repair interval \(i\). & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:lost]{p.~\pageref*{n:lost}} \\
+\(g_x(v)\) & Negative derivative of \(\log\rho_v(x)\), set to zero where the derivative fails to exist. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:logderiv]{p.~\pageref*{n:logderiv}} \\
+\(\dd v/v\) & Measure used for logarithmic averaging of the intensity. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:logavg]{p.~\pageref*{n:logavg}} \\
+\(\mathrm{ess\,limsup}\) & Upper limit after excluding sets of Lebesgue measure zero. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:logavg]{p.~\pageref*{n:logavg}} \\
+\(c_\varepsilon\) & Lower constant in the power law for the low-intensity norm. & \hyperref[sec:small]{\S\ref*{sec:small}} & \hyperref[n:lower]{p.~\pageref*{n:lower}} \\
+\(A,C_{A,z}\) & Arbitrary power of decay and corresponding tail constant. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:decay]{p.~\pageref*{n:decay}} \\
+\(t\) & Reserve intensity \(n^{-1/(2+4\zeta)}\) for the tail estimate. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:taillevel]{p.~\pageref*{n:taillevel}} \\
+\(C_\beta\) & Walk bound constant chosen for decay exponent \(\beta\). & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:taillevel]{p.~\pageref*{n:taillevel}} \\
+\(Z_0\) & Error for the coordinate walk from \(0\) to \(z\) at this intensity. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:taillevel]{p.~\pageref*{n:taillevel}} \\
+\(l\) & Integer radius used to restrict the graph. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:truncate]{p.~\pageref*{n:truncate}} \\
+\(X^{[l]}_s\) & Local distance, set to zero if the projections or path fail the cutoff tests. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:localoutput]{p.~\pageref*{n:localoutput}} \\
+\(p,\|\cdot\|_p\) & Moment order and corresponding norm on the probability space. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:moment]{p.~\pageref*{n:moment}} \\
+\(F,\eta\) & A functional of the trajectories and its argument, a counting measure. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:addone]{p.~\pageref*{n:addone}} \\
+\(\delta_w\) & Unit point mass at trajectory \(w\). & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:addone]{p.~\pageref*{n:addone}} \\
+\(D_w\) & Difference between a functional after and before inserting \(w\). & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:addone]{p.~\pageref*{n:addone}} \\
+\(X,X^{[l]}\) & Distance and cutoff as functionals at fixed displacement. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:addone]{p.~\pageref*{n:addone}} \\
+\(k,\mathbf w,\nu^k\) & Order of differentiation, ordered tuple of \(k\) trajectories and product measure. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:addone]{p.~\pageref*{n:addone}} \\
+\(C^\infty\) & Class of functions with continuous derivatives of every order. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:sderiv]{p.~\pageref*{n:sderiv}} \\
+\(\dd^k/\dd s^k\) & Derivative of order \(k\) with respect to intensity. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:sderiv]{p.~\pageref*{n:sderiv}} \\
+\(\mathcal K_l,M_l\) & Trajectories meeting the cutoff region and their total \(\nu\)-mass. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:affected]{p.~\pageref*{n:affected}} \\
+\(C_d\) & Constant depending only on the dimension in the bound on hitting mass. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:affected]{p.~\pageref*{n:affected}} \\
+\(j,j!\) & Number of Poisson points in a term of the series and its factorial. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:product]{p.~\pageref*{n:product}} \\
+\(\mathcal K_l^j\) & Cartesian product of \(j\) copies of the hitting set. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:product]{p.~\pageref*{n:product}} \\
+\(F\) & Bounded observable of the trajectories hitting the specified region. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:product]{p.~\pageref*{n:product}} \\
+\(F\) & Increment in cutoff distance on doubling the radius. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:mecke]{p.~\pageref*{n:mecke}} \\
+\(M,N\) & Mass of the enlarged hitting set and its random count of atoms. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:mecke]{p.~\pageref*{n:mecke}} \\
+\((N)_j\) & Falling factorial, counting ordered selections without replacement. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:mecke]{p.~\pageref*{n:mecke}} \\
+\(\binom{k}{j}\) & Number of ways to choose the \(j\) insertions that remain in a difference term. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:mecke]{p.~\pageref*{n:mecke}} \\
+Mecke identity & Equality trading integrated insertions for sums over distinct atoms of the Poisson process. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:mecke]{p.~\pageref*{n:mecke}} \\
+\(C_{k,I}\) & Bound in the insertion estimate at order \(k\) over the interval \(I\). & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:mecke]{p.~\pageref*{n:mecke}} \\
+\(C_j\) & Constant in the second-moment bound for the falling factorial. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:countmoment]{p.~\pageref*{n:countmoment}} \\
+\(i\) & Scale index for the radii \(l=2^i\). & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:dyadic]{p.~\pageref*{n:dyadic}} \\
+\(r\) & Fixed radius used to exhaust the space of inserted tuples. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:eventual]{p.~\pageref*{n:eventual}} \\
+\(A_+(s,z),A_-(s,z)\) & Mean upward and downward changes per unit of intensity. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:signs]{p.~\pageref*{n:signs}} \\
+\(y\) & Lattice direction for taking the limit along multiples \(ny\). & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:weak]{p.~\pageref*{n:weak}} \\
+\(f_n,f\) & Mean distance divided by \(n\) and its limiting norm at \(y\), as functions of intensity. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:weak]{p.~\pageref*{n:weak}} \\
+\(f',f_n'\) & Derivatives with respect to intensity. The first is defined almost everywhere. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:weakslope]{p.~\pageref*{n:weakslope}} \\
+\(L^\infty(I),L^1(I)\) & Essentially bounded and integrable functions for Lebesgue measure. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:weak]{p.~\pageref*{n:weak}} \\
+Weak star limit & Convergence when integrated against every member of \(L^1(I)\). & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:weak]{p.~\pageref*{n:weak}} \\
+Lebesgue point & Point where the local mean absolute deviation from the specified value tends to zero. & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:lebesgue]{p.~\pageref*{n:lebesgue}} \\
+\(n\) (triangular rate) & Number of equal cells in the illustrative sequence on \([1,2]\). & \hyperref[sec:response]{\S\ref*{sec:response}} & \hyperref[n:tentrate]{p.~\pageref*{n:tentrate}} \\
+\(Q_n\) & Lattice cube of maximum radius \(n\) centered at the origin. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:boxes]{p.~\pageref*{n:boxes}} \\
+\(L^p\) & Space of random variables with finite \(p\)-th absolute moment. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:boxes]{p.~\pageref*{n:boxes}} \\
+Common event & One probability-one set on which the limit holds simultaneously for all pairs and levels. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:boxtarget]{p.~\pageref*{n:boxtarget}} \\
+\(\mathcal V\) & Either downward or total variation over the indicated interval. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:vartarget]{p.~\pageref*{n:vartarget}} \\
+\(A,C_A\) & Arbitrary tail exponent and uniform constant for displacements of size at most \(n^{1/4}\). & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:arrival]{p.~\pageref*{n:arrival}} \\
+\(B_n^*\) & Event of a distant projection or failure to find a short path inside the two balls. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:eventn]{p.~\pageref*{n:eventn}} \\
+\(K_n\) & Set of trajectories entering the union of the two enlarged balls. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:arrk]{p.~\pageref*{n:arrk}} \\
+\(\eta_s(K_n)\) & Number of those trajectories present by level \(s\). & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:arrk]{p.~\pageref*{n:arrk}} \\
+\(P_{s-}x\) & Projection just before an arrival. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:cost]{p.~\pageref*{n:cost}} \\
+\(V_x\) & Largest distance back to the projection at level \(a\). & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:cost]{p.~\pageref*{n:cost}} \\
+\(\#\) & Cardinality of a finite set. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:cost]{p.~\pageref*{n:cost}} \\
+\(M_x\) & Number of changes to the projection over \((a,b]\). & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:cost]{p.~\pageref*{n:cost}} \\
+\(U_x\) & Bound \(2V_xM_x\) on the positive variation contributed by one end. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:cost]{p.~\pageref*{n:cost}} \\
+\(t\) & Right endpoint of one partition step starting at level \(s\). & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:fixcost]{p.~\pageref*{n:fixcost}} \\
+\(r\) & Auxiliary moment order for bounding a maximum over the box. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:maxu]{p.~\pageref*{n:maxu}} \\
+\(r,H_n\) & Spatial exponent larger than \(d\) and scaled \(r\)-mean of neighboring distances. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:energy]{p.~\pageref*{n:energy}} \\
+\(v,e_i\) & Summation site and unit vector in coordinate direction \(i\). & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:energy]{p.~\pageref*{n:energy}} \\
+\(L^2\) & Space of random variables of finite second moment under the interlacement law. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:countnorm]{p.~\pageref*{n:countnorm}} \\
+Centered maximal operator & Supremum of averages of the absolute value over centered intervals on a shift orbit. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:cube]{p.~\pageref*{n:cube}} \\
+\(g,\lambda\) & Square-integrable observable and positive threshold for its maximal averages. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:cube]{p.~\pageref*{n:cube}} \\
+\(N,j\) & Truncation radius for averages and half-length of the orbit segment being counted. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:cube]{p.~\pageref*{n:cube}} \\
+\(T_i,g\circ T_i\) & Shift by \(e_i\) and the observable after this shift. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:compose]{p.~\pageref*{n:compose}} \\
+Joint invariance & Invariance under all coordinate shifts, up to events of probability zero. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:compose]{p.~\pageref*{n:compose}} \\
+\(C_{r,d},1-d/r\) & Constant and positive exponent controlling oscillations on a lattice cube. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:osc]{p.~\pageref*{n:osc}} \\
+\(g(v),|\nabla_e g|\) & Distance from the fixed origin \(x\) and absolute difference across edge \(e\). & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:edgemean]{p.~\pageref*{n:edgemean}} \\
+\(C_d\) & Dimension constant for mean oscillation on a cube. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:edgemean]{p.~\pageref*{n:edgemean}} \\
+\(Q,l,g_Q\) & Translated cube, its integer radius and the mean of \(g\) over its sites. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:edgemean]{p.~\pageref*{n:edgemean}} \\
+\(L,m\) & Direction resolution and minimum index from which the shape estimate is required. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:good]{p.~\pageref*{n:good}} \\
+Good origin \(w\) & Site satisfying that estimate in every listed direction at every index at least \(m\). & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:good]{p.~\pageref*{n:good}} \\
+\(k,v\) & Integer multiple and direction vector used in the shape estimate. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:good]{p.~\pageref*{n:good}} \\
+\(\lfloor n/L\rfloor\) & Multiple used with the rounded direction to approximate a given pair. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:round]{p.~\pageref*{n:round}} \\
+\(C_{r,d,s}\) & Fixed-level bound after approximating both endpoints. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:roundbound]{p.~\pageref*{n:roundbound}} \\
+\(Y_s(x,y)\) & Distance at level \(s\) with both endpoints fixed at their level-\(a\) projections. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:bracket]{p.~\pageref*{n:bracket}} \\
+\(\delta\) & Largest gap between successive intensity mesh points. & \hyperref[sec:uniform]{\S\ref*{sec:uniform}} & \hyperref[n:meshgap]{p.~\pageref*{n:meshgap}} \\
+\(m(s),h\) & Mean projected distance at level \(s\) and a positive increment of intensity. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:estim]{p.~\pageref*{n:estim}} \\
+\(X_{s+h}\) & Upper distance on the same growing graph as the lower sample. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:estim]{p.~\pageref*{n:estim}} \\
+\(X'_{s+h}\) & Independent sample of the upper distance. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:estim]{p.~\pageref*{n:estim}} \\
+\(D_h^{\rm ind}\) & Difference quotient from independent lower and upper samples. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:estim]{p.~\pageref*{n:estim}} \\
+\(D_h^{\rm pair}\) & Difference quotient using the same initial process at both levels. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:estim]{p.~\pageref*{n:estim}} \\
+\(D_h^{\rm cond}\) & Conditional mean of the paired quotient given the initial process. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:estim]{p.~\pageref*{n:estim}} \\
+\(\mathcal L\) & Operator integrating the effect of adding one trajectory against \(\nu\). & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:genop]{p.~\pageref*{n:genop}} \\
+\(J(s)\) & Integral of the expected squared change from a single addition. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:genop]{p.~\pageref*{n:genop}} \\
+\(\Var\) & Variance of a random variable. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:varop]{p.~\pageref*{n:varop}} \\
+\(O(h)\) & Term bounded in absolute value by a constant times \(h\), uniformly over the specified levels. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:varop]{p.~\pageref*{n:varop}} \\
+\(F,F_l\) & Distance or its square, and the same function of the cutoff distance. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:generator]{p.~\pageref*{n:generator}} \\
+\(G\) & Increment \(F_{2l}-F_l\) between adjacent dyadic scales. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:generator]{p.~\pageref*{n:generator}} \\
+\(L^2\) & Space of square-integrable functions of the process and an inserted trajectory under the product measure. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:jointsquare]{p.~\pageref*{n:jointsquare}} \\
+\(t,T_t\) & Added intensity and operator averaging over an independent addition at that intensity. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:fresh]{p.~\pageref*{n:fresh}} \\
+\(\mathcal L^2\) & Integrated difference for two successive insertions. & \hyperref[sec:sensitivity]{\S\ref*{sec:sensitivity}} & \hyperref[n:fresh]{p.~\pageref*{n:fresh}} \\
+Permanent path & Horizontal path along the top of the finite rectangle, present from the start. & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:finite]{p.~\pageref*{n:finite}} \\
+Optional path & One of eight paths added at its first arrival, each at rate one. & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:finite]{p.~\pageref*{n:finite}} \\
+\(X\) & Distance between projections of the two lower corners in the finite example. & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:modelx]{p.~\pageref*{n:modelx}} \\
+\(q\) & Probability that a specified optional path is still absent. & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:poly]{p.~\pageref*{n:poly}} \\
+\(D,X(D)\) & Subset of optional paths present and corresponding projected distance. & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:poly]{p.~\pageref*{n:poly}} \\
+\(X_s\) & Distance for the random subset at level \(s\). & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:poly]{p.~\pageref*{n:poly}} \\
+\(X_\bullet\) & Distance as a function of the level in the finite example. & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:polyvariation]{p.~\pageref*{n:polyvariation}} \\
+\(\pos,\negv\) & Upward and downward variation in the finite model on \([\log(4/3),\log 4]\). & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:polyvariation]{p.~\pageref*{n:polyvariation}} \\
+Arrival rank \(j\) & Position of a path in the order of first appearances in the finite graph. & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:arrivalrank]{p.~\pageref*{n:arrivalrank}} \\
+\(8!\) & Number of orders of first appearance of the eight optional paths. & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:arrivalrank]{p.~\pageref*{n:arrivalrank}} \\
+\(i,\binom{8}{i}\) & Number of paths present at a given time and number of ways to choose them. & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:arrivalrank]{p.~\pageref*{n:arrivalrank}} \\
+\(\mathcal L X(D)\) & Sum of the eight changes from adjoining one optional path at a time. & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:fingen]{p.~\pageref*{n:fingen}} \\
+\(1-e^{-s}\) & Arrival probability used as a level for the finite thinning calculation. & \hyperref[sec:example]{\S\ref*{sec:example}} & \hyperref[n:indmark]{p.~\pageref*{n:indmark}} \\
+\(j,h_j\) & Index of the increment and its value corresponding to arrival probability \(2^{-j}\). & \hyperref[sec:trials]{\S\ref*{sec:trials}} & \hyperref[n:trials]{p.~\pageref*{n:trials}} \\
+\(m'(s),J(s)\) & Derivative of the finite mean and expected sum of squared path additions. & \hyperref[sec:trials]{\S\ref*{sec:trials}} & \hyperref[n:trials]{p.~\pageref*{n:trials}} \\
+\(\eta_s\) & Counting measure of arrivals in the finite model. Multiplicities do not affect distance. & \hyperref[sec:trials]{\S\ref*{sec:trials}} & \hyperref[n:trials]{p.~\pageref*{n:trials}} \\
+Standard error & Standard deviation for one trial, computed exactly, divided by the square root of the trial count. & \hyperref[sec:trials]{\S\ref*{sec:trials}} & \hyperref[n:sample]{p.~\pageref*{n:sample}} \\
+\end{longtable}
+\end{document}

@@ -1,0 +1,716 @@
+{
+  "labels": {
+    "n:addone": [
+      "5.2",
+      "15",
+      "section*.40"
+    ],
+    "n:affected": [
+      "5.2",
+      "15",
+      "section*.42"
+    ],
+    "n:arrival": [
+      "6.1",
+      "18",
+      "section*.56"
+    ],
+    "n:arrivalrank": [
+      "7.1",
+      "24",
+      "section*.83"
+    ],
+    "n:arrk": [
+      "6.1",
+      "18",
+      "section*.58"
+    ],
+    "n:bad": [
+      "4.1",
+      "11",
+      "section*.28"
+    ],
+    "n:boxes": [
+      "6",
+      "17",
+      "section*.53"
+    ],
+    "n:boxtarget": [
+      "9",
+      "18",
+      "section*.54"
+    ],
+    "n:bracket": [
+      "6.4",
+      "21",
+      "section*.71"
+    ],
+    "n:carrier": [
+      "4",
+      "6",
+      "section*.17"
+    ],
+    "n:compose": [
+      "6.3",
+      "20",
+      "section*.65"
+    ],
+    "n:condition": [
+      "3",
+      "6",
+      "section*.16"
+    ],
+    "n:cost": [
+      "6.2",
+      "18",
+      "section*.60"
+    ],
+    "n:countmoment": [
+      "5.2",
+      "15",
+      "section*.45"
+    ],
+    "n:countnorm": [
+      "6.1",
+      "18",
+      "section*.59"
+    ],
+    "n:cube": [
+      "6.3",
+      "20",
+      "section*.64"
+    ],
+    "n:cv": [
+      "4.2",
+      "12",
+      "section*.30"
+    ],
+    "n:decay": [
+      "5.1",
+      "14",
+      "section*.35"
+    ],
+    "n:dilute": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "n:dyadic": [
+      "5.2",
+      "15",
+      "section*.46"
+    ],
+    "n:edgemean": [
+      "6.3",
+      "20",
+      "section*.67"
+    ],
+    "n:energy": [
+      "6.3",
+      "20",
+      "section*.63"
+    ],
+    "n:estim": [
+      "7",
+      "22",
+      "section*.73"
+    ],
+    "n:eventn": [
+      "6.1",
+      "18",
+      "section*.57"
+    ],
+    "n:eventual": [
+      "5.2",
+      "16",
+      "section*.47"
+    ],
+    "n:exception": [
+      "4.1",
+      "10",
+      "section*.25"
+    ],
+    "n:excursion": [
+      "4.1",
+      "10",
+      "section*.26"
+    ],
+    "n:fingen": [
+      "7.1",
+      "26",
+      "section*.84"
+    ],
+    "n:finite": [
+      "7.1",
+      "23",
+      "section*.79"
+    ],
+    "n:fixcost": [
+      "6.2",
+      "19",
+      "section*.61"
+    ],
+    "n:fresh": [
+      "7",
+      "23",
+      "section*.78"
+    ],
+    "n:generator": [
+      "7",
+      "23",
+      "section*.76"
+    ],
+    "n:genop": [
+      "7",
+      "22",
+      "section*.74"
+    ],
+    "n:geodesic": [
+      "3.2",
+      "8",
+      "section*.22"
+    ],
+    "n:good": [
+      "6.3",
+      "20",
+      "section*.68"
+    ],
+    "n:green": [
+      "2.1",
+      "4",
+      "section*.11"
+    ],
+    "n:indmark": [
+      "7.1",
+      "26",
+      "section*.85"
+    ],
+    "n:intervals": [
+      "4.2",
+      "12",
+      "section*.29"
+    ],
+    "n:jointsquare": [
+      "7",
+      "23",
+      "section*.77"
+    ],
+    "n:kernel": [
+      "3",
+      "6",
+      "section*.19"
+    ],
+    "n:lebesgue": [
+      "5.3",
+      "17",
+      "section*.51"
+    ],
+    "n:levels": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "n:localoutput": [
+      "5.1",
+      "14",
+      "section*.38"
+    ],
+    "n:logavg": [
+      "6",
+      "13",
+      "section*.33"
+    ],
+    "n:logderiv": [
+      "4.3",
+      "13",
+      "section*.32"
+    ],
+    "n:lossvertex": [
+      "3.1",
+      "7",
+      "section*.21"
+    ],
+    "n:lost": [
+      "4.2",
+      "12",
+      "section*.31"
+    ],
+    "n:lower": [
+      "4.3",
+      "13",
+      "section*.34"
+    ],
+    "n:maxu": [
+      "6.2",
+      "19",
+      "section*.62"
+    ],
+    "n:mecke": [
+      "5.2",
+      "15",
+      "section*.44"
+    ],
+    "n:meshgap": [
+      "6.4",
+      "22",
+      "section*.72"
+    ],
+    "n:metric": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "n:model": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "n:modelx": [
+      "7.1",
+      "24",
+      "section*.80"
+    ],
+    "n:moment": [
+      "5.1",
+      "14",
+      "section*.39"
+    ],
+    "n:natural": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "n:norm": [
+      "1",
+      "2",
+      "section*.3"
+    ],
+    "n:osc": [
+      "6.3",
+      "20",
+      "section*.66"
+    ],
+    "n:outline": [
+      "1",
+      "3",
+      "section*.8"
+    ],
+    "n:poly": [
+      "7.1",
+      "24",
+      "section*.81"
+    ],
+    "n:polyvariation": [
+      "7.1",
+      "24",
+      "section*.82"
+    ],
+    "n:product": [
+      "5.2",
+      "15",
+      "section*.43"
+    ],
+    "n:repair": [
+      "2.2",
+      "4",
+      "section*.13"
+    ],
+    "n:reserve": [
+      "2.2",
+      "4",
+      "section*.12"
+    ],
+    "n:round": [
+      "6.3",
+      "21",
+      "section*.69"
+    ],
+    "n:roundbound": [
+      "6.3",
+      "21",
+      "section*.70"
+    ],
+    "n:sample": [
+      "7.2",
+      "26",
+      "section*.87"
+    ],
+    "n:scales": [
+      "4.1",
+      "10",
+      "section*.23"
+    ],
+    "n:sderiv": [
+      "7",
+      "15",
+      "section*.41"
+    ],
+    "n:segment": [
+      "4.1",
+      "11",
+      "section*.27"
+    ],
+    "n:signs": [
+      "5.3",
+      "16",
+      "section*.48"
+    ],
+    "n:simultaneous": [
+      "3.1",
+      "7",
+      "section*.20"
+    ],
+    "n:soup": [
+      "2.1",
+      "3",
+      "section*.9"
+    ],
+    "n:taillevel": [
+      "5.1",
+      "14",
+      "section*.36"
+    ],
+    "n:tentrate": [
+      "5.3",
+      "17",
+      "section*.52"
+    ],
+    "n:trials": [
+      "7.2",
+      "26",
+      "section*.86"
+    ],
+    "n:truncate": [
+      "5.1",
+      "14",
+      "section*.37"
+    ],
+    "n:upperlen": [
+      "4.1",
+      "10",
+      "section*.24"
+    ],
+    "n:vacant": [
+      "2.1",
+      "3",
+      "section*.10"
+    ],
+    "n:variation": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "n:varop": [
+      "10",
+      "23",
+      "section*.75"
+    ],
+    "n:vartarget": [
+      "9",
+      "18",
+      "section*.55"
+    ],
+    "n:walk": [
+      "2.2",
+      "5",
+      "section*.14"
+    ],
+    "n:walkbound": [
+      "3",
+      "5",
+      "section*.15"
+    ],
+    "n:weak": [
+      "8",
+      "17",
+      "section*.49"
+    ],
+    "n:weakslope": [
+      "5.3",
+      "17",
+      "section*.50"
+    ],
+    "n:witnesschoice": [
+      "3",
+      "6",
+      "section*.18"
+    ],
+    "sec:example": [
+      "7.1",
+      "23",
+      "subsection.7.1"
+    ],
+    "sec:main": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:reserve": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:response": [
+      "5",
+      "14",
+      "section.5"
+    ],
+    "sec:sensitivity": [
+      "7",
+      "22",
+      "section.7"
+    ],
+    "sec:small": [
+      "4",
+      "10",
+      "section.4"
+    ],
+    "sec:trials": [
+      "7.2",
+      "26",
+      "subsection.7.2"
+    ],
+    "sec:two": [
+      "3",
+      "6",
+      "section.3"
+    ],
+    "sec:uniform": [
+      "6",
+      "17",
+      "section.6"
+    ]
+  },
+  "pdf": "767d5ce62c052585178eb1ab773738ab41f45d010fab5145aeb2db212aa615b2",
+  "review": {
+    "items": {
+      "70:A_\\pm": {
+        "reason": "The paired sign selects the two one sided mean changes defined together.",
+        "row": 122
+      },
+      "70:D_{w_1}": {
+        "reason": "The first trajectory of the tuple is inserted with the same difference operator.",
+        "row": 103
+      },
+      "70:D_{w_k}": {
+        "reason": "The last trajectory in the tuple uses the indicated single insertion operator.",
+        "row": 103
+      },
+      "70:G_a": {
+        "reason": "This graph is the traversed graph at the lower endpoint of the compact range.",
+        "row": 4
+      },
+      "70:G_t": {
+        "reason": "The level t specifies which trajectories contribute traversed edges.",
+        "row": 4
+      },
+      "70:G_u": {
+        "reason": "This is the graph after thinning down to the lower level.",
+        "row": 4
+      },
+      "70:H_n^r": {
+        "reason": "This power removes the root in the normalized spatial moment.",
+        "row": 145
+      },
+      "70:L^d": {
+        "reason": "This is the cardinality scale obtained by taking a cube with length L.",
+        "row": 76
+      },
+      "70:M_{2l}": {
+        "reason": "The total trajectory mass is evaluated at twice the cutoff length.",
+        "row": 108
+      },
+      "70:P_a": {
+        "reason": "The reference projection uses intensity a in the same nearest vertex rule.",
+        "row": 7
+      },
+      "70:P_t": {
+        "reason": "This occurrence projects at the intermediate intensity using the same tie rule.",
+        "row": 7
+      },
+      "70:P_u": {
+        "reason": "The nearest vertex rule is applied in the lower graph.",
+        "row": 7
+      },
+      "70:P_v": {
+        "reason": "The same lexicographic projection uses the graph before thinning.",
+        "row": 7
+      },
+      "70:Q_{10dn}": {
+        "reason": "The cube uses ten times the dimension times n for its radius.",
+        "row": 130
+      },
+      "70:Q_{2L}": {
+        "reason": "The general lattice cube is used with radius twice the upper length.",
+        "row": 130
+      },
+      "70:Q_{2n}": {
+        "reason": "The radius of the comparison cube is twice the reference length n.",
+        "row": 130
+      },
+      "70:R^2": {
+        "reason": "The square is taken of the already defined repair radius.",
+        "row": 41
+      },
+      "70:T_h": {
+        "reason": "The averaging operator is evaluated at the full added intensity h.",
+        "row": 177
+      },
+      "70:V_y": {
+        "reason": "The same maximal distance to the reference projection is evaluated at point y.",
+        "row": 139
+      },
+      "70:X^2": {
+        "reason": "The squared distance is the second functional in the cutoff argument.",
+        "row": 174
+      },
+      "70:X_t": {
+        "reason": "The projected distance at level t follows the same rule for its two endpoints.",
+        "row": 11
+      },
+      "70:X_u": {
+        "reason": "The abbreviated projected distance uses the lower intensity in place of the generic level.",
+        "row": 12
+      },
+      "70:X_v": {
+        "reason": "The abbreviated projected distance uses the upper intensity in place of the generic level.",
+        "row": 12
+      },
+      "70:\\eta_v": {
+        "reason": "The unlabeled trajectories are those present at the upper cutoff.",
+        "row": 30
+      },
+      "70:\\mathcalF_v": {
+        "reason": "This is the information in the unlabeled collection at the upper level.",
+        "row": 56
+      },
+      "70:\\mathcalF_{t,v}": {
+        "reason": "Here the two collections being conditioned upon have levels t and v.",
+        "row": 57
+      },
+      "70:\\mathcalF_{u,v}": {
+        "reason": "The two collections in this conditioning are those retained at u and v respectively.",
+        "row": 57
+      },
+      "70:\\mathcalK_r^k": {
+        "reason": "The k copies of the hitting set use cutoff r in this instance.",
+        "row": 111
+      },
+      "70:\\mathcalK_{2l}^k": {
+        "reason": "The product of hitting sets uses the doubled cutoff and k coordinates.",
+        "row": 111
+      },
+      "70:\\mathop": {
+        "reason": "The operator formatting command typesets the essential upper limit named in this row.",
+        "row": 92
+      },
+      "70:\\one": {
+        "reason": "The indicator macro takes its event as the following argument.",
+        "row": 63
+      },
+      "70:\\pairvar_{[u,v]}": {
+        "reason": "The subscript specifies the interval in the defining display on page two. Both later uses have the same interval and signs as the paired symbol in row 25.",
+        "row": 25
+      },
+      "70:\\pos_{[u,v]}": {
+        "reason": "This is the positive variation restricted to the interval under comparison.",
+        "row": 25
+      },
+      "70:\\rho_1": {
+        "reason": "In the logarithmic split the limiting norm in row 15 is evaluated at intensity one, the upper endpoint.",
+        "row": 15
+      },
+      "70:\\rho_\\sqrta": {
+        "reason": "In the same split the norm in row 15 is evaluated at the geometric mean of intensities a and one.",
+        "row": 15
+      },
+      "70:\\rho_a": {
+        "reason": "The shape norm uses the lower endpoint as its intensity.",
+        "row": 15
+      },
+      "70:\\rho_u": {
+        "reason": "This is the chemical distance norm evaluated at the lower intensity.",
+        "row": 15
+      },
+      "70:\\rho_v": {
+        "reason": "This is the same norm evaluated at the upper intensity.",
+        "row": 15
+      },
+      "70:h^2": {
+        "reason": "The second power comes from the denominator in the difference quotient with increment h.",
+        "row": 164
+      },
+      "70:l^{1-d/r}": {
+        "reason": "The exponent controlling oscillation on a cube acts on its side length.",
+        "row": 153
+      },
+      "70:n^d": {
+        "reason": "The trajectory mass of the displayed enlarged union has this upper bound.",
+        "row": 136
+      },
+      "70:n^{-1}": {
+        "reason": "The normalization in the finite mean divides distance by its displacement scale.",
+        "row": 124
+      },
+      "70:n^{-A}": {
+        "reason": "The superpolynomial cutoff error uses the arbitrary exponent A specified in the bound.",
+        "row": 94
+      },
+      "70:n^{1/(2d)}": {
+        "reason": "This threshold is the displacement tested before applying the moment bound with order r.",
+        "row": 144
+      },
+      "70:n^{1/4}": {
+        "reason": "This is the displacement threshold in the uniform tail bound.",
+        "row": 134
+      },
+      "70:s^{-j}": {
+        "reason": "This reciprocal factor appears for j selected points when applying the Mecke formula.",
+        "row": 110
+      },
+      "70:t^\\beta": {
+        "reason": "This is the desired small remainder raised through the decay exponent beta.",
+        "row": 47
+      },
+      "70:t^{-1-2\\zeta}": {
+        "reason": "This is the power of intensity in the walk estimate defining the associated constant.",
+        "row": 96
+      },
+      "70:t^{-1/2-\\zeta}": {
+        "reason": "The ceiling of precisely this expression defines the repair radius.",
+        "row": 41
+      },
+      "70:t^{-q}": {
+        "reason": "This reciprocal power controls the weights using the exponent q defined there.",
+        "row": 47
+      },
+      "70:target-row-116@n:mecke": {
+        "reason": "The displayed insertion count uses the binomial coefficient immediately before the anchor.",
+        "row": 116
+      },
+      "70:target-row-126@n:weak": {
+        "reason": "The integrable test space is named in the weak convergence statement next to the anchor.",
+        "row": 126
+      },
+      "70:target-row-173@n:varop": {
+        "reason": "The error terms in the three consecutive variance formulas are uniform in the levels.",
+        "row": 173
+      },
+      "70:target-row-25@n:variation": {
+        "reason": "The displayed formula after the page two anchor defines both signs of variation as the supremum over partitions. The text immediately below distinguishes the two signs.",
+        "row": 25
+      },
+      "70:v^{-1-\\varepsilon}": {
+        "reason": "The displayed dilute inequality specifies this power with its exponent allowance epsilon.",
+        "row": 20
+      },
+      "70:v^{q_0}": {
+        "reason": "The exceptional cell probability uses the exponent introduced with that estimate.",
+        "row": 77
+      }
+    },
+    "source": "b5f0a2ed5d6b5ba614207e55ffe9d550a513b00fec4624780d8c7310c576e65b"
+  },
+  "source": "b5f0a2ed5d6b5ba614207e55ffe9d550a513b00fec4624780d8c7310c576e65b",
+  "version": "1.0"
+}
